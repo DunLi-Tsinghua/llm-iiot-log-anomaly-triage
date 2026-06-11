@@ -1,10 +1,10 @@
 % Source: results/tables/privacy_compression_tradeoff.csv
 \begin{table*}[t]
 \centering
-\caption{RQ5 privacy--compression--evidence trade-off. Prompt rows use full masking and mock schema checks; masking rows report evidence-line token/leakage effects.}
+\caption{RQ5 compact privacy--compression--evidence trade-off. Prompt rows use full masking and deterministic schema checks; masking rows report evidence-line token/leakage effects.}
 \label{tab:rq5-privacy-compression}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
 \begin{tabular}{llrrrrr}
 \toprule
 Axis & Variant & Tokens & Unit & Residual leak & Evid. cov. & Schema success \\
@@ -15,8 +15,6 @@ masking & full masking & 35.62 & evidence line tokens & 0.000 & -- & -- \\
 prompt & full evidence prompt & 4506.34 & prompt tokens & 0.000 & 0.217 & 1.000 \\
 prompt & compact prompt & 1261.03 & prompt tokens & 0.000 & 0.434 & 1.000 \\
 prompt & high signal lines only & 1076.37 & prompt tokens & 0.000 & 0.701 & 1.000 \\
-prompt & rare template first & 1251.08 & prompt tokens & 0.000 & 0.434 & 1.000 \\
-prompt & error warn fatal first & 1257.39 & prompt tokens & 0.000 & 0.434 & 1.000 \\
 \bottomrule
 \end{tabular}
 \end{table*}

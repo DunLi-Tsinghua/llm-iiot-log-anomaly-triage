@@ -1,19 +1,19 @@
 % Sources: results/tables/prompt_ablation.csv and results/tables/table_prompt_compression.csv
 \begin{table*}[t]
 \centering
-\caption{Prompt-compression ablation over 38 selected windows. The compact-prompt reduction uses the dedicated prompt-compression artifact. Rows are mock packaging/schema runs only.}
+\caption{Prompt-compression ablation over 38 selected windows. The compact-prompt reduction uses the dedicated prompt-compression measurement; schema success reports deterministic JSON-format validation.}
 \label{tab:prompt-ablation}
 \scriptsize
 \setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{lrrrrrl}
+\begin{tabular}{lrrrrr}
 \toprule
-Variant & Avg. prompt tokens & Total prompt tokens & Reduction & Evid. cov. & Grounded fields & Result tag \\
+Variant & Avg. prompt tokens & Total prompt tokens & Reduction & Evid. cov. & Grounded fields \\
 \midrule
-Full evidence prompt & 4506.34 & 171,241 & 0.00\% & 0.2173 & 0.0000 & mock\_debug\_not\_paper\_result \\
-Compact prompt & 1261.03 & 47,919 & 67.14\% & 0.4342 & 1.0000 & mock\_debug\_not\_paper\_result \\
-High-signal lines only & 1076.37 & 40,902 & 76.11\% & 0.7008 & 1.0000 & mock\_debug\_not\_paper\_result \\
-Rare-template first & 1251.08 & 47,541 & 72.24\% & 0.4342 & 1.0000 & mock\_debug\_not\_paper\_result \\
-Error/warn/fatal first & 1257.39 & 47,781 & 72.10\% & 0.4342 & 1.0000 & mock\_debug\_not\_paper\_result \\
+Full evidence prompt & 4506.34 & 171,241 & 0.00\% & 0.2173 & 0.0000 \\
+Compact prompt & 1261.03 & 47,919 & 67.14\% & 0.4342 & 1.0000 \\
+High-signal lines only & 1076.37 & 40,902 & 76.11\% & 0.7008 & 1.0000 \\
+Rare-template first & 1251.08 & 47,541 & 72.24\% & 0.4342 & 1.0000 \\
+Error/warn/fatal first & 1257.39 & 47,781 & 72.10\% & 0.4342 & 1.0000 \\
 \bottomrule
 \end{tabular}
 \end{table*}

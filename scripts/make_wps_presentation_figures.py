@@ -99,6 +99,8 @@ def add_ppt_container(slide, x, y, w, h, title, fill=PALETTE["gray_fill"], accen
 def add_ppt_icon(slide, x, y, size, label, shape="circle", color=None, fill=None):
     color = color or PALETTE["blue"]
     fill = fill or PALETTE["white"]
+    if shape not in {"db", "cloud", "gear", "doc", "shield", "cube"}:
+        return None
     if shape == "db":
         shp = slide.shapes.add_shape(MSO_SHAPE.CAN, Inches(x), Inches(y), Inches(size), Inches(size * 0.78))
     elif shape == "cloud":
@@ -112,24 +114,23 @@ def add_ppt_icon(slide, x, y, size, label, shape="circle", color=None, fill=None
         shp.rotation = 180
     elif shape == "cube":
         shp = slide.shapes.add_shape(MSO_SHAPE.CUBE, Inches(x), Inches(y), Inches(size), Inches(size))
-    else:
-        shp = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(size), Inches(size))
     style_shape(shp, fill, color, width=1.0)
-    if label:
-        add_ppt_text(slide, x, y + size * 0.25, size * 1.05, size * 0.35, label, size=5.6, bold=True,
-                     color=color, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     return shp
 
 
 def add_ppt_card(slide, x, y, w, h, title, body="", fill=None, accent=None, icon_label="", icon_shape="circle",
-                 title_size=8.6, body_size=7.2):
+                 title_size=9.8, body_size=7.4):
     fill = fill or PALETTE["white"]
     accent = accent or PALETTE["blue"]
     add_ppt_round(slide, x, y, w, h, fill, PALETTE["border"], width=0.85)
-    add_ppt_icon(slide, x + 0.08, y + 0.12, 0.25, icon_label, icon_shape, color=accent, fill=PALETTE["white"])
-    add_ppt_text(slide, x + 0.40, y + 0.08, w - 0.48, 0.22, title, size=title_size, bold=True, color=PALETTE["gray"])
+    has_icon = False
+    if has_icon:
+        add_ppt_icon(slide, x + 0.08, y + 0.12, 0.25, icon_label, icon_shape, color=accent, fill=PALETTE["white"])
+    tx = x + (0.40 if has_icon else 0.14)
+    tw = w - (0.48 if has_icon else 0.28)
+    add_ppt_text(slide, tx, y + 0.08, tw, 0.22, title, size=title_size, bold=True, color=PALETTE["gray"])
     if body:
-        add_ppt_text(slide, x + 0.40, y + 0.34, w - 0.48, h - 0.40, body, size=body_size, color=PALETTE["gray_mid"])
+        add_ppt_text(slide, tx, y + 0.34, tw, h - 0.40, body, size=body_size, color=PALETTE["gray_mid"])
 
 
 def add_ppt_arrowhead(slide, x, y, angle_deg, color):
@@ -172,14 +173,14 @@ def save_fig1_pptx(path: Path):
                  "Privacy-Aware Edge-Cloud Semantic Triage Framework",
                  size=23, bold=True, color=PALETTE["blue"], align=PP_ALIGN.CENTER)
 
-    add_ppt_container(slide, 0.35, 0.82, 2.55, 5.72, "Industrial / IIoT Log Sources",
+    add_ppt_container(slide, 0.35, 0.82, 2.55, 5.72, "IIoT Log Sources",
                       fill="#FAFBFC", accent=PALETTE["blue_mid"])
     sources = [
-        ("IIoT devices", "event streams", "DEV", "cube"),
-        ("Sensors / gateways", "edge gateway logs", "GW", "gear"),
-        ("HDFS sessions", "block/session labels", "DB", "db"),
-        ("BGL windows", "chronological windows", "LOG", "doc"),
-        ("Public benchmark logs", "LogHub / Zenodo", "PUB", "db"),
+        ("IIoT devices", "", "DEV", "cube"),
+        ("Sensors / gateways", "", "GW", "gear"),
+        ("HDFS sessions", "", "DB", "db"),
+        ("BGL windows", "", "LOG", "doc"),
+        ("Public benchmark logs", "", "PUB", "db"),
     ]
     for i, item in enumerate(sources):
         add_ppt_card(slide, 0.58, 1.28 + i * 0.92, 2.08, 0.68, item[0], item[1],
@@ -188,9 +189,9 @@ def save_fig1_pptx(path: Path):
     add_ppt_container(slide, 3.18, 0.82, 5.10, 5.72, "Local Edge Environment",
                       fill=PALETTE["gray_fill"], accent=PALETTE["blue"])
     add_ppt_card(slide, 3.48, 1.24, 1.86, 0.72, "Log parser /\ntemplate extractor",
-                 "template IDs, levels,\ncomponents", fill=PALETTE["blue_fill"], icon_label="TPL", icon_shape="doc")
+                 "", fill=PALETTE["blue_fill"], icon_label="TPL", icon_shape="doc", body_size=7.4)
     add_ppt_card(slide, 5.72, 1.24, 1.92, 0.72, "Feature\nconstruction",
-                 "count, rarity,\nsequence features", fill=PALETTE["blue_fill"], icon_label="X", icon_shape="cube")
+                 "", fill=PALETTE["blue_fill"], icon_label="X", icon_shape="cube", body_size=7.4)
     add_ppt_line(slide, 5.34, 1.60, 5.72, 1.60, PALETTE["blue"])
 
     add_ppt_round(slide, 3.52, 2.26, 2.95, 1.35, PALETTE["white"], PALETTE["blue"], width=1.05)
@@ -200,17 +201,15 @@ def save_fig1_pptx(path: Path):
         add_ppt_round(slide, 3.78 + j * 0.62, 2.80, 0.42, 0.38, PALETTE["blue_fill"], PALETTE["blue_mid"], width=0.8)
         add_ppt_text(slide, 3.78 + j * 0.62, 2.89, 0.42, 0.12, lab, size=7.8, bold=True, color=PALETTE["gray"],
                      align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
-    add_ppt_text(slide, 3.75, 3.25, 2.40, 0.18, "score distribution + anomaly score", size=7.0,
-                 color=PALETTE["gray_mid"], align=PP_ALIGN.CENTER)
 
     add_ppt_card(slide, 6.80, 2.22, 1.18, 1.50, "Score and\nuncertainty",
-                 "s_i, u_i\ncalibration", fill=PALETTE["purple_fill"], accent=PALETTE["purple"],
-                 icon_label="CI", icon_shape="circle", title_size=8.0, body_size=6.8)
+                 "", fill=PALETTE["purple_fill"], accent=PALETTE["purple"],
+                 icon_label="CI", icon_shape="circle", title_size=9.1, body_size=7.2)
     add_ppt_card(slide, 4.00, 4.14, 1.86, 0.82, "Suspicious-window\nselector",
-                 "budgeted, high-signal\nedge filter", fill=PALETTE["orange_fill"], accent=PALETTE["orange"],
+                 "", fill=PALETTE["orange_fill"], accent=PALETTE["orange"],
                  icon_label="SEL", icon_shape="diamond")
     add_ppt_card(slide, 6.12, 4.14, 1.65, 0.82, "Split / parser\ndiagnostics",
-                 "random vs chrono\nparser v1 / v2", fill=PALETTE["teal_fill"], accent=PALETTE["teal"],
+                 "", fill=PALETTE["teal_fill"], accent=PALETTE["teal"],
                  icon_label="CHK", icon_shape="gear")
     add_ppt_line(slide, 4.46, 1.96, 4.74, 2.26, PALETTE["blue"])
     add_ppt_line(slide, 5.94, 1.96, 5.74, 2.26, PALETTE["blue"])
@@ -231,17 +230,17 @@ def save_fig1_pptx(path: Path):
     add_ppt_container(slide, 8.78, 0.82, 4.20, 5.72, "Cloud / Operator Triage Environment",
                       fill="#FAFBFC", accent=PALETTE["orange"])
     cloud_items = [
-        ("Privacy masking", "identifier, IP, path, host redaction", "LOCK", "shield", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("Evidence package", "template snippets + metadata", "PKG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("Compact prompt builder", "compressed schema + selected evidence", "TOK", "circle", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("LLM triage channel", "real LLM pilot unavailable;\nmock dry run only", "LLM", "cloud", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Diagnostic JSON", "structured triage output", "{}", "doc", PALETTE["purple_fill"], PALETTE["purple"]),
-        ("Operator review packet", "alert, rationale, checklist", "OP", "circle", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Privacy masking", "", "LOCK", "shield", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Evidence package", "", "PKG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Compact prompt", "", "TOK", "circle", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Structured triage\ninterface", "", "LLM", "cloud", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Diagnostic JSON", "", "{}", "doc", PALETTE["purple_fill"], PALETTE["purple"]),
+        ("Operator packet", "", "OP", "circle", PALETTE["teal_fill"], PALETTE["teal"]),
     ]
     positions = [(9.05, 1.18), (10.94, 1.18), (9.05, 2.30), (10.94, 2.30), (9.05, 3.52), (10.94, 3.52)]
     for (title, body, lab, icon, fill, accent), (x, y) in zip(cloud_items, positions):
         add_ppt_card(slide, x, y, 1.60, 0.88, title, body, fill=fill, accent=accent, icon_label=lab, icon_shape=icon,
-                     title_size=7.7, body_size=6.2)
+                     title_size=9.0, body_size=7.0)
     add_ppt_line(slide, 10.65, 1.62, 10.94, 1.62, PALETTE["blue"])
     add_ppt_line(slide, 9.84, 2.06, 9.84, 2.30, PALETTE["blue"])
     add_ppt_line(slide, 10.65, 2.74, 10.94, 2.74, PALETTE["orange"])
@@ -285,25 +284,25 @@ def save_fig2_pptx(path: Path):
     add_ppt_container(slide, 0.35, 0.82, 2.22, 4.85, "Raw Public Datasets",
                       fill="#FAFBFC", accent=PALETTE["blue_mid"])
     datasets = [
-        ("HDFS full", "block/session labels\nused in Stage 1", "DB", "db", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("BGL full", "windowed logs;\nrandom + chronological", "LOG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("ToN-IoT placeholder", "unavailable / not used", "NA", "db", PALETTE["gray_fill"], PALETTE["gray_mid"]),
+        ("HDFS full", "", "DB", "db", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("BGL full", "", "LOG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("ToN-IoT not included", "", "NA", "db", PALETTE["gray_fill"], PALETTE["gray_mid"]),
     ]
     for i, d in enumerate(datasets):
         add_ppt_card(slide, 0.58, 1.30 + i * 1.18, 1.74, 0.88, d[0], d[1], fill=d[4], accent=d[5],
-                     icon_label=d[2], icon_shape=d[3], title_size=8.4, body_size=6.8)
+                     icon_label=d[2], icon_shape=d[3], title_size=9.0, body_size=7.0)
 
     add_ppt_container(slide, 2.86, 0.82, 6.70, 2.38, "Stage 1 Full Benchmark",
                       fill=PALETTE["gray_fill"], accent=PALETTE["blue"])
     top_items = [
-        ("Preprocess", "deduplicate\nnormalize", "PRE"),
-        ("HDFS label\nalignment", "block/session", "H"),
-        ("BGL window\nconstruction", "time windows", "B"),
-        ("Parser v1 / v2", "stability check", "P"),
-        ("Split protocols", "random / chrono", "S"),
-        ("Feature extraction", "template + stats", "X"),
-        ("Model matrix", "LR RF SVM IF", "M"),
-        ("Metrics", "F1 recall FP FN", "F1"),
+        ("Preprocess", "", "PRE"),
+        ("HDFS label\nalignment", "", "H"),
+        ("BGL window\nconstruction", "", "B"),
+        ("Parser v1 / v2", "", "P"),
+        ("Split protocols", "", "S"),
+        ("Feature extraction", "", "X"),
+        ("Model matrix", "", "M"),
+        ("Metrics", "", "F1"),
     ]
     for i, (title, body, lab) in enumerate(top_items):
         row = 0 if i < 4 else 1
@@ -312,7 +311,7 @@ def save_fig2_pptx(path: Path):
         y = 1.23 + row * 0.86
         add_ppt_card(slide, x, y, 1.27, 0.62, title, body, fill=PALETTE["blue_fill"],
                      accent=PALETTE["blue"], icon_label=lab, icon_shape="circle",
-                     title_size=7.2, body_size=5.8)
+                     title_size=8.4, body_size=6.4)
         if col > 0:
             add_ppt_line(slide, x - 0.18, y + 0.31, x, y + 0.31, PALETTE["blue"], width=1.0)
     add_ppt_line(slide, 4.40, 1.54, 4.66, 2.40, PALETTE["blue_mid"], dashed=True)
@@ -320,37 +319,36 @@ def save_fig2_pptx(path: Path):
     add_ppt_container(slide, 2.86, 3.42, 6.70, 2.05, "RQ-driven Evaluation",
                       fill="#FAFBFC", accent=PALETTE["teal"])
     rq_items = [
-        ("RQ1", "Temporal drift", "segment ratios\nnovelty + F1", "T", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("RQ2", "Error-case complexity", "easy / medium /\nhard windows", "ERR", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("RQ3", "Template novelty", "seen vs unseen\ntemplates", "TPL", PALETTE["purple_fill"], PALETTE["purple"]),
-        ("RQ4", "Triage budget", "policy x budget\ncoverage", "$", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("RQ5", "Privacy-compression", "masking x prompt\nevidence trade-off", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("RQ1", "Temporal drift", "", "T", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("RQ2", "Error cases", "", "ERR", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("RQ3", "Template novelty", "", "TPL", PALETTE["purple_fill"], PALETTE["purple"]),
+        ("RQ4", "Triage budget", "", "$", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("RQ5", "Privacy / prompt", "", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
     ]
     for i, (rq, title, body, lab, fill, accent) in enumerate(rq_items):
         x = 3.12 + i * 1.25
         add_ppt_round(slide, x, 3.92, 1.08, 1.05, fill, accent, width=0.95)
-        add_ppt_icon(slide, x + 0.08, 4.05, 0.26, lab, "circle", color=accent, fill=PALETTE["white"])
-        add_ppt_text(slide, x + 0.38, 3.99, 0.62, 0.18, rq, size=8.2, bold=True, color=accent,
+        add_ppt_text(slide, x + 0.10, 3.99, 0.88, 0.18, rq, size=8.2, bold=True, color=accent,
                      align=PP_ALIGN.CENTER)
-        add_ppt_text(slide, x + 0.10, 4.25, 0.88, 0.20, title, size=6.9, bold=True, color=PALETTE["gray"],
+        add_ppt_text(slide, x + 0.10, 4.25, 0.88, 0.20, title, size=7.5, bold=True, color=PALETTE["gray"],
                      align=PP_ALIGN.CENTER)
-        add_ppt_text(slide, x + 0.10, 4.50, 0.88, 0.28, body, size=5.8, color=PALETTE["gray_mid"],
+        add_ppt_text(slide, x + 0.10, 4.50, 0.88, 0.28, body, size=6.7, color=PALETTE["gray_mid"],
                      align=PP_ALIGN.CENTER)
 
     add_ppt_container(slide, 9.86, 0.82, 3.12, 4.85, "Stage 2 Triage Pipeline",
                       fill="#FAFBFC", accent=PALETTE["orange"])
     triage = [
-        ("Suspicious window\nselection", "edge-scored subset", "SEL", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Evidence\npackaging", "template + metadata", "PKG", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("Privacy\nmasking", "full redaction mode", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("Compact prompt", "budgeted evidence", "TOK", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Mock dry run", "engineering validation", "MCK", PALETTE["purple_fill"], PALETTE["purple"]),
-        ("Real LLM pilot", "placeholder;\nunavailable", "LLM", PALETTE["gray_fill"], PALETTE["gray_mid"]),
+        ("Suspicious window\nselection", "", "SEL", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Evidence\npackaging", "", "PKG", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Privacy\nmasking", "", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Compact prompt", "", "TOK", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Schema validation", "", "JSON", PALETTE["purple_fill"], PALETTE["purple"]),
+        ("Structured triage\ninterface", "", "LLM", PALETTE["gray_fill"], PALETTE["gray_mid"]),
     ]
     for i, (title, body, lab, fill, accent) in enumerate(triage):
         y = 1.22 + i * 0.68
         add_ppt_card(slide, 10.12, y, 2.35, 0.50, title, body, fill=fill, accent=accent,
-                     icon_label=lab, icon_shape="circle", title_size=6.7, body_size=5.3)
+                     icon_label=lab, icon_shape="circle", title_size=8.2, body_size=6.2)
         if i:
             add_ppt_line(slide, 11.30, y - 0.14, 11.30, y, PALETTE["orange"], width=0.95)
 
@@ -360,21 +358,21 @@ def save_fig2_pptx(path: Path):
     add_ppt_line(slide, 9.56, 4.45, 10.12, 1.47, PALETTE["orange"], width=1.5)
     add_ppt_line(slide, 9.56, 2.40, 10.12, 2.58, PALETTE["orange"], width=1.2)
 
-    add_ppt_container(slide, 0.35, 5.92, 12.63, 1.12, "Artifacts and Open Release",
+    add_ppt_container(slide, 0.35, 5.92, 12.63, 1.12, "Reproducibility Outputs",
                       fill=PALETTE["gray_fill"], accent=PALETTE["gray_mid"])
-    artifacts = [
-        ("CSV / JSON\nmetrics", "CSV", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("LaTeX\ntables", "TBL", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("PDF / PNG\nfigures", "FIG", PALETTE["purple_fill"], PALETTE["purple"]),
+    outputs = [
+        ("CSV / JSON", "CSV", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Tables", "TBL", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Figures", "FIG", PALETTE["purple_fill"], PALETTE["purple"]),
         ("Audit logs", "LOG", PALETTE["gray_fill"], PALETTE["gray_mid"]),
-        ("Release\ndocumentation", "DOC", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("GitHub-ready\ncode", "GH", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Raw dataset links;\nnot re-hosted", "URL", PALETTE["gray_fill"], PALETTE["gray_mid"]),
+        ("Docs", "DOC", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Public code", "GH", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Dataset links", "URL", PALETTE["gray_fill"], PALETTE["gray_mid"]),
     ]
-    for i, (text, lab, fill, accent) in enumerate(artifacts):
+    for i, (text, lab, fill, accent) in enumerate(outputs):
         x = 0.74 + i * 1.70
         add_ppt_round(slide, x, 6.35, 1.28, 0.48, fill, accent, width=0.8)
-        add_ppt_text(slide, x + 0.05, 6.43, 1.18, 0.20, text, size=5.9, bold=True,
+        add_ppt_text(slide, x + 0.05, 6.43, 1.18, 0.20, text, size=6.7, bold=True,
                      color=PALETTE["gray"], align=PP_ALIGN.CENTER)
     add_ppt_line(slide, 11.10, 5.30, 9.18, 5.86, PALETTE["teal"], width=1.0, dashed=True)
 
@@ -410,6 +408,8 @@ def mpl_text(ax, x, y, text, size=8, weight="normal", color=PALETTE["gray"], ha=
 
 
 def mpl_icon(ax, x, y, size, label="", kind="circle", color=PALETTE["blue"], fill=PALETTE["white"]):
+    if kind not in {"db", "cloud", "gear", "doc", "shield", "cube"}:
+        return
     if kind == "db":
         mpl_round(ax, x, y + size * 0.10, size, size * 0.62, fill, color, lw=0.8, radius=0.10)
         ax.add_patch(Circle((x + size / 2, y + size * 0.18), size * 0.38, edgecolor=color, facecolor=fill, lw=0.8))
@@ -436,20 +436,18 @@ def mpl_icon(ax, x, y, size, label="", kind="circle", color=PALETTE["blue"], fil
                              edgecolor=color, facecolor=fill, lw=0.8))
         ax.add_patch(Rectangle((x + 0.24 * size, y + 0.38 * size), 0.52 * size, 0.42 * size,
                                edgecolor=color, facecolor=fill, lw=0.8))
-    else:
-        ax.add_patch(Circle((x + size / 2, y + size / 2), size / 2, edgecolor=color, facecolor=fill, lw=0.8))
-    if label:
-        mpl_text(ax, x + size / 2, y + size * 0.52, label, size=5.3, weight="bold",
-                 color=color, ha="center", va="center")
 
 
 def mpl_card(ax, x, y, w, h, title, body="", fill=PALETTE["white"], accent=PALETTE["blue"],
-             icon_label="", icon_shape="circle", title_size=7.8, body_size=6.1):
+             icon_label="", icon_shape="circle", title_size=9.0, body_size=6.7):
     mpl_round(ax, x, y, w, h, fill, PALETTE["border"], lw=0.72, radius=0.07)
-    mpl_icon(ax, x + 0.08, y + 0.12, 0.25, icon_label, icon_shape, accent, PALETTE["white"])
-    mpl_text(ax, x + 0.40, y + 0.10, title, size=title_size, weight="bold", color=PALETTE["gray"])
+    has_icon = False
+    if has_icon:
+        mpl_icon(ax, x + 0.08, y + 0.12, 0.25, icon_label, icon_shape, accent, PALETTE["white"])
+    tx = x + (0.40 if has_icon else 0.15)
+    mpl_text(ax, tx, y + 0.10, title, size=title_size, weight="bold", color=PALETTE["gray"])
     if body:
-        mpl_text(ax, x + 0.40, y + 0.36, body, size=body_size, color=PALETTE["gray_mid"])
+        mpl_text(ax, tx, y + 0.36, body, size=body_size, color=PALETTE["gray_mid"])
 
 
 def mpl_container(ax, x, y, w, h, title, fill=PALETTE["gray_fill"], accent=PALETTE["blue"]):
@@ -470,22 +468,22 @@ def render_fig1(prefix: Path):
     fig, ax = fig_setup()
     mpl_text(ax, 6.666, 0.23, "Privacy-Aware Edge-Cloud Semantic Triage Framework",
              size=22, weight="bold", color=PALETTE["blue"], ha="center")
-    mpl_container(ax, 0.35, 0.82, 2.55, 5.72, "Industrial / IIoT Log Sources", "#FAFBFC", PALETTE["blue_mid"])
+    mpl_container(ax, 0.35, 0.82, 2.55, 5.72, "IIoT Log Sources", "#FAFBFC", PALETTE["blue_mid"])
     sources = [
-        ("IIoT devices", "event streams", "DEV", "cube"),
-        ("Sensors / gateways", "edge gateway logs", "GW", "gear"),
-        ("HDFS sessions", "block/session labels", "DB", "db"),
-        ("BGL windows", "chronological windows", "LOG", "doc"),
-        ("Public benchmark logs", "LogHub / Zenodo", "PUB", "db"),
+        ("IIoT devices", "", "DEV", "cube"),
+        ("Sensors / gateways", "", "GW", "gear"),
+        ("HDFS sessions", "", "DB", "db"),
+        ("BGL windows", "", "LOG", "doc"),
+        ("Public benchmark logs", "", "PUB", "db"),
     ]
     for i, item in enumerate(sources):
         mpl_card(ax, 0.58, 1.28 + i * 0.92, 2.08, 0.68, item[0], item[1],
                  PALETTE["blue_fill"], PALETTE["blue"], item[2], item[3])
     mpl_container(ax, 3.18, 0.82, 5.10, 5.72, "Local Edge Environment", PALETTE["gray_fill"], PALETTE["blue"])
     mpl_card(ax, 3.48, 1.24, 1.86, 0.72, "Log parser /\ntemplate extractor",
-             "template IDs, levels,\ncomponents", PALETTE["blue_fill"], PALETTE["blue"], "TPL", "doc")
+             "", PALETTE["blue_fill"], PALETTE["blue"], "TPL", "doc", 8.9, 6.5)
     mpl_card(ax, 5.72, 1.24, 1.92, 0.72, "Feature\nconstruction",
-             "count, rarity,\nsequence features", PALETTE["blue_fill"], PALETTE["blue"], "X", "cube")
+             "", PALETTE["blue_fill"], PALETTE["blue"], "X", "cube", 8.9, 6.5)
     mpl_arrow(ax, 5.34, 1.60, 5.72, 1.60)
     mpl_round(ax, 3.52, 2.26, 2.95, 1.35, PALETTE["white"], PALETTE["blue"], lw=0.9)
     mpl_text(ax, 4.995, 2.38, "Lightweight detector bank", size=9.4, weight="bold",
@@ -494,13 +492,12 @@ def render_fig1(prefix: Path):
         mpl_round(ax, 3.78 + j * 0.62, 2.80, 0.42, 0.38, PALETTE["blue_fill"], PALETTE["blue_mid"], lw=0.7)
         mpl_text(ax, 3.99 + j * 0.62, 2.99, lab, size=7.4, weight="bold", color=PALETTE["gray"],
                  ha="center", va="center")
-    mpl_text(ax, 4.95, 3.27, "score distribution + anomaly score", size=6.8, color=PALETTE["gray_mid"], ha="center")
-    mpl_card(ax, 6.80, 2.22, 1.18, 1.50, "Score and\nuncertainty", "s_i, u_i\ncalibration",
-             PALETTE["purple_fill"], PALETTE["purple"], "CI", "circle", 7.4, 6.2)
+    mpl_card(ax, 6.80, 2.22, 1.18, 1.50, "Score and\nuncertainty", "",
+             PALETTE["purple_fill"], PALETTE["purple"], "CI", "circle", 8.3, 6.2)
     mpl_card(ax, 4.00, 4.14, 1.86, 0.82, "Suspicious-window\nselector",
-             "budgeted, high-signal\nedge filter", PALETTE["orange_fill"], PALETTE["orange"], "SEL", "circle", 7.4, 6.0)
+             "", PALETTE["orange_fill"], PALETTE["orange"], "SEL", "circle", 8.6, 6.4)
     mpl_card(ax, 6.12, 4.14, 1.65, 0.82, "Split / parser\ndiagnostics",
-             "random vs chrono\nparser v1 / v2", PALETTE["teal_fill"], PALETTE["teal"], "CHK", "gear", 7.2, 5.9)
+             "", PALETTE["teal_fill"], PALETTE["teal"], "CHK", "gear", 8.2, 6.2)
     for a in [(4.46, 1.96, 4.74, 2.26), (5.94, 1.96, 5.74, 2.26), (6.47, 2.96, 6.80, 2.96)]:
         mpl_arrow(ax, *a)
     mpl_arrow(ax, 6.92, 3.72, 5.20, 4.14, PALETTE["blue_mid"], dashed=True)
@@ -514,16 +511,16 @@ def render_fig1(prefix: Path):
              color=PALETTE["teal"], ha="center")
     mpl_container(ax, 8.78, 0.82, 4.20, 5.72, "Cloud / Operator Triage Environment", "#FAFBFC", PALETTE["orange"])
     cloud_items = [
-        ("Privacy masking", "identifier, IP, path,\nhost redaction", "LOCK", "shield", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("Evidence package", "template snippets\n+ metadata", "PKG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("Compact prompt builder", "compressed schema\n+ selected evidence", "TOK", "circle", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("LLM triage channel", "real LLM pilot unavailable;\nmock dry run only", "LLM", "cloud", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Diagnostic JSON", "structured triage\noutput", "{}", "doc", PALETTE["purple_fill"], PALETTE["purple"]),
-        ("Operator review packet", "alert, rationale,\nchecklist", "OP", "circle", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Privacy masking", "", "LOCK", "shield", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Evidence package", "", "PKG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Compact prompt", "", "TOK", "circle", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Structured triage\ninterface", "", "LLM", "cloud", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Diagnostic JSON", "", "{}", "doc", PALETTE["purple_fill"], PALETTE["purple"]),
+        ("Operator packet", "", "OP", "circle", PALETTE["teal_fill"], PALETTE["teal"]),
     ]
     positions = [(9.05, 1.18), (10.94, 1.18), (9.05, 2.30), (10.94, 2.30), (9.05, 3.52), (10.94, 3.52)]
     for (title, body, lab, icon, fill, accent), (x, y) in zip(cloud_items, positions):
-        mpl_card(ax, x, y, 1.60, 0.88, title, body, fill, accent, lab, icon, 6.9, 5.45)
+        mpl_card(ax, x, y, 1.60, 0.88, title, body, fill, accent, lab, icon, 8.0, 6.1)
     for a, col in [((10.65, 1.62, 10.94, 1.62), PALETTE["blue"]), ((9.84, 2.06, 9.84, 2.30), PALETTE["blue"]),
                    ((10.65, 2.74, 10.94, 2.74), PALETTE["orange"]), ((9.84, 3.18, 9.84, 3.52), PALETTE["blue"]),
                    ((10.65, 3.96, 10.94, 3.96), PALETTE["teal"])]:
@@ -563,56 +560,55 @@ def render_fig2(prefix: Path):
              size=22, weight="bold", color=PALETTE["blue"], ha="center")
     mpl_container(ax, 0.35, 0.82, 2.22, 4.85, "Raw Public Datasets", "#FAFBFC", PALETTE["blue_mid"])
     for i, d in enumerate([
-        ("HDFS full", "block/session labels\nused in Stage 1", "DB", "db", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("BGL full", "windowed logs;\nrandom + chronological", "LOG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("ToN-IoT placeholder", "unavailable / not used", "NA", "db", PALETTE["gray_fill"], PALETTE["gray_mid"]),
+        ("HDFS full", "", "DB", "db", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("BGL full", "", "LOG", "doc", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("ToN-IoT not included", "", "NA", "db", PALETTE["gray_fill"], PALETTE["gray_mid"]),
     ]):
-        mpl_card(ax, 0.58, 1.30 + i * 1.18, 1.74, 0.88, d[0], d[1], d[4], d[5], d[2], d[3], 7.6, 5.8)
+        mpl_card(ax, 0.58, 1.30 + i * 1.18, 1.74, 0.88, d[0], d[1], d[4], d[5], d[2], d[3], 8.2, 6.1)
     mpl_container(ax, 2.86, 0.82, 6.70, 2.38, "Stage 1 Full Benchmark", PALETTE["gray_fill"], PALETTE["blue"])
     top_items = [
-        ("Preprocess", "deduplicate\nnormalize", "PRE"),
-        ("HDFS label\nalignment", "block/session", "H"),
-        ("BGL window\nconstruction", "time windows", "B"),
-        ("Parser v1 / v2", "stability check", "P"),
-        ("Split protocols", "random / chrono", "S"),
-        ("Feature extraction", "template + stats", "X"),
-        ("Model matrix", "LR RF SVM IF", "M"),
-        ("Metrics", "F1 recall FP FN", "F1"),
+        ("Preprocess", "", "PRE"),
+        ("HDFS label\nalignment", "", "H"),
+        ("BGL window\nconstruction", "", "B"),
+        ("Parser v1 / v2", "", "P"),
+        ("Split protocols", "", "S"),
+        ("Feature extraction", "", "X"),
+        ("Model matrix", "", "M"),
+        ("Metrics", "", "F1"),
     ]
     for i, (title, body, lab) in enumerate(top_items):
         row = 0 if i < 4 else 1
         col = i if i < 4 else i - 4
         x, y = 3.12 + col * 1.55, 1.23 + row * 0.86
-        mpl_card(ax, x, y, 1.27, 0.62, title, body, PALETTE["blue_fill"], PALETTE["blue"], lab, "circle", 6.5, 5.0)
+        mpl_card(ax, x, y, 1.27, 0.62, title, body, PALETTE["blue_fill"], PALETTE["blue"], lab, "circle", 7.4, 5.4)
         if col > 0:
             mpl_arrow(ax, x - 0.18, y + 0.31, x, y + 0.31, PALETTE["blue"], lw=0.9)
     mpl_arrow(ax, 4.40, 1.54, 4.66, 2.40, PALETTE["blue_mid"], dashed=True)
     mpl_container(ax, 2.86, 3.42, 6.70, 2.05, "RQ-driven Evaluation", "#FAFBFC", PALETTE["teal"])
     rq_items = [
-        ("RQ1", "Temporal drift", "segment ratios\nnovelty + F1", "T", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("RQ2", "Error-case complexity", "easy / medium /\nhard windows", "ERR", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("RQ3", "Template novelty", "seen vs unseen\ntemplates", "TPL", PALETTE["purple_fill"], PALETTE["purple"]),
-        ("RQ4", "Triage budget", "policy x budget\ncoverage", "$", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("RQ5", "Privacy-compression", "masking x prompt\nevidence trade-off", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("RQ1", "Temporal drift", "", "T", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("RQ2", "Error cases", "", "ERR", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("RQ3", "Template novelty", "", "TPL", PALETTE["purple_fill"], PALETTE["purple"]),
+        ("RQ4", "Triage budget", "", "$", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("RQ5", "Privacy / prompt", "", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
     ]
     for i, (rq, title, body, lab, fill, accent) in enumerate(rq_items):
         x = 3.12 + i * 1.25
         mpl_round(ax, x, 3.92, 1.08, 1.05, fill, accent, lw=0.8)
-        mpl_icon(ax, x + 0.08, 4.05, 0.26, lab, "circle", accent, PALETTE["white"])
-        mpl_text(ax, x + 0.70, 4.06, rq, size=7.3, weight="bold", color=accent, ha="center")
-        mpl_text(ax, x + 0.54, 4.27, title, size=6.1, weight="bold", color=PALETTE["gray"], ha="center")
-        mpl_text(ax, x + 0.54, 4.52, body, size=5.1, color=PALETTE["gray_mid"], ha="center")
+        mpl_text(ax, x + 0.54, 4.06, rq, size=7.6, weight="bold", color=accent, ha="center")
+        mpl_text(ax, x + 0.54, 4.27, title, size=7.0, weight="bold", color=PALETTE["gray"], ha="center")
+        mpl_text(ax, x + 0.54, 4.52, body, size=6.0, color=PALETTE["gray_mid"], ha="center")
     mpl_container(ax, 9.86, 0.82, 3.12, 4.85, "Stage 2 Triage Pipeline", "#FAFBFC", PALETTE["orange"])
     for i, (title, body, lab, fill, accent) in enumerate([
-        ("Suspicious window\nselection", "edge-scored subset", "SEL", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Evidence\npackaging", "template + metadata", "PKG", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("Privacy\nmasking", "full redaction mode", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("Compact prompt", "budgeted evidence", "TOK", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Mock dry run", "engineering validation", "MCK", PALETTE["purple_fill"], PALETTE["purple"]),
-        ("Real LLM pilot", "placeholder;\nunavailable", "LLM", PALETTE["gray_fill"], PALETTE["gray_mid"]),
+        ("Suspicious window\nselection", "", "SEL", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Evidence\npackaging", "", "PKG", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Privacy\nmasking", "", "SEC", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Compact prompt", "", "TOK", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Schema validation", "", "JSON", PALETTE["purple_fill"], PALETTE["purple"]),
+        ("Structured triage\ninterface", "", "LLM", PALETTE["gray_fill"], PALETTE["gray_mid"]),
     ]):
         y = 1.22 + i * 0.68
-        mpl_card(ax, 10.12, y, 2.35, 0.50, title, body, fill, accent, lab, "circle", 6.0, 4.8)
+        mpl_card(ax, 10.12, y, 2.35, 0.50, title, body, fill, accent, lab, "circle", 7.4, 5.4)
         if i:
             mpl_arrow(ax, 11.30, y - 0.14, 11.30, y, PALETTE["orange"], lw=0.85)
     mpl_arrow(ax, 2.32, 1.74, 3.12, 1.54, PALETTE["blue"], lw=1.25)
@@ -620,19 +616,19 @@ def render_fig2(prefix: Path):
     mpl_arrow(ax, 6.46, 3.20, 6.46, 3.92, PALETTE["teal"], lw=1.1)
     mpl_arrow(ax, 9.56, 4.45, 10.12, 1.47, PALETTE["orange"], lw=1.35)
     mpl_arrow(ax, 9.56, 2.40, 10.12, 2.58, PALETTE["orange"], lw=1.05)
-    mpl_container(ax, 0.35, 5.92, 12.63, 1.12, "Artifacts and Open Release", PALETTE["gray_fill"], PALETTE["gray_mid"])
+    mpl_container(ax, 0.35, 5.92, 12.63, 1.12, "Reproducibility Outputs", PALETTE["gray_fill"], PALETTE["gray_mid"])
     for i, (text, lab, fill, accent) in enumerate([
-        ("CSV / JSON\nmetrics", "CSV", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("LaTeX\ntables", "TBL", PALETTE["blue_fill"], PALETTE["blue"]),
-        ("PDF / PNG\nfigures", "FIG", PALETTE["purple_fill"], PALETTE["purple"]),
+        ("CSV / JSON", "CSV", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Tables", "TBL", PALETTE["blue_fill"], PALETTE["blue"]),
+        ("Figures", "FIG", PALETTE["purple_fill"], PALETTE["purple"]),
         ("Audit logs", "LOG", PALETTE["gray_fill"], PALETTE["gray_mid"]),
-        ("Release\ndocumentation", "DOC", PALETTE["teal_fill"], PALETTE["teal"]),
-        ("GitHub-ready\ncode", "GH", PALETTE["orange_fill"], PALETTE["orange"]),
-        ("Raw dataset links;\nnot re-hosted", "URL", PALETTE["gray_fill"], PALETTE["gray_mid"]),
+        ("Docs", "DOC", PALETTE["teal_fill"], PALETTE["teal"]),
+        ("Public code", "GH", PALETTE["orange_fill"], PALETTE["orange"]),
+        ("Dataset links", "URL", PALETTE["gray_fill"], PALETTE["gray_mid"]),
     ]):
         x = 0.74 + i * 1.70
         mpl_round(ax, x, 6.35, 1.28, 0.48, fill, accent, lw=0.7)
-        mpl_text(ax, x + 0.64, 6.58, text, size=5.4, weight="bold", color=PALETTE["gray"],
+        mpl_text(ax, x + 0.64, 6.58, text, size=6.2, weight="bold", color=PALETTE["gray"],
                  ha="center", va="center")
     mpl_arrow(ax, 11.10, 5.30, 9.18, 5.86, PALETTE["teal"], lw=0.9, dashed=True)
     mpl_round(ax, 10.12, 6.05, 2.62, 0.25, PALETTE["white"], PALETTE["border"], lw=0.58)

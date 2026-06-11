@@ -4,7 +4,7 @@ This repository contains the experiment code, configuration files, paper-ready t
 
 > LLM-Assisted Semantic Triage for Privacy-Aware Edge-Cloud Industrial IoT Log Anomaly Detection
 
-GitHub artifact URL: <https://github.com/DunLi-Tsinghua/llm-iiot-log-anomaly-triage>
+GitHub repository URL: <https://github.com/DunLi-Tsinghua/llm-iiot-log-anomaly-triage>
 
 ## What Is Included
 
@@ -12,13 +12,14 @@ GitHub artifact URL: <https://github.com/DunLi-Tsinghua/llm-iiot-log-anomaly-tri
 - Full HDFS/BGL benchmark scripts and saved CSV/JSON result artifacts.
 - RQ-driven analysis scripts for temporal drift, error difficulty, template novelty, triage budgets, and privacy/prompt trade-offs.
 - Deterministic mock triage package generation for engineering validation.
+- RQ6 real-LLM semantic triage scaffold: masked compact cases, JSON-only prompt template, runner, evaluator, annotation sheet, and pending summary.
 - Paper manuscript source, generated LaTeX tables, and generated figures.
 
 ## What Is Not Included
 
 - Raw LogHub/Zenodo HDFS and BGL files are not re-hosted in this repository.
 - ToN-IoT files are not included because real ToN-IoT processed files were unavailable for the manuscript.
-- Real LLM diagnostic outputs are not included because no real LLM pilot result is available.
+- Real LLM diagnostic outputs are not bundled unless `scripts/run_llm_triage.py` is run with a configured OpenAI-compatible endpoint or local Ollama model.
 - HDFS_2k and BGL_2k smoke-test outputs are not used as manuscript evidence.
 
 ## Repository Layout
@@ -29,6 +30,7 @@ data/raw/                 README placeholders for externally downloaded datasets
 data/processed/           Regenerated local outputs; ignored by Git
 experiments/              Run logs and experiment manifests
 paper/manuscript/         LaTeX manuscript, figures, tables, and release notes
+prompts/                  JSON-only semantic triage prompt templates
 results/metrics/          Saved full-benchmark JSON metrics
 results/tables/           Saved CSV/Markdown result tables
 results/triage/           Mock/package-level triage artifacts
@@ -134,6 +136,46 @@ Result-type tags are intentionally explicit:
 - `full_public_benchmark_result`: real full HDFS/BGL benchmark result.
 - `mock_debug_not_paper_result`: deterministic mock/package artifact only.
 - `real_llm_pilot_result`: reserved for future real LLM outputs; not available in this manuscript.
+
+## RQ6 Real LLM Semantic Triage Scaffold
+
+The manuscript now includes an RQ6 protocol for real LLM semantic triage, but the checked-in run is pending because no model endpoint is configured by default. The prepared files are:
+
+```text
+prompts/triage_prompt_template.txt
+results/llm_triage_cases.jsonl
+results/llm_triage_outputs.jsonl
+results/llm_triage_annotations.csv
+results/llm_triage_summary.csv
+scripts/run_llm_triage.py
+scripts/evaluate_llm_triage.py
+```
+
+Prepare the 38-case masked compact evaluation set without calling a model:
+
+```bash
+python scripts/run_llm_triage.py --prepare_only
+python scripts/evaluate_llm_triage.py
+```
+
+Run with an OpenAI-compatible endpoint:
+
+```bash
+set OPENAI_API_KEY=your_key
+set OPENAI_MODEL=your_model
+python scripts/run_llm_triage.py --provider openai --allow_overwrite
+python scripts/evaluate_llm_triage.py
+```
+
+Run with a local Ollama model:
+
+```bash
+set OLLAMA_MODEL=your_local_model
+python scripts/run_llm_triage.py --provider ollama --allow_overwrite
+python scripts/evaluate_llm_triage.py
+```
+
+The evaluator automatically checks JSON validity, citation-ID validity, uncertainty language, and output leakage. Grounding correctness, unsupported claims, and triage usefulness are left in `results/llm_triage_annotations.csv` for human/expert annotation.
 
 ## Compile the Manuscript
 

@@ -1,0 +1,10 @@
+Metric,Value,Interpretation
+prepared evaluation windows,38,Masked compact cases selected from existing evidence packages.
+evaluated LLM outputs,0,Real model outputs parsed by the evaluator.
+JSON validity rate,pending,Requires real LLM outputs.
+citation ID validity,pending,Requires real LLM outputs.
+grounding correctness,pending,Requires real LLM outputs and later expert review.
+unsupported claim rate,pending,Requires real LLM outputs and later expert review.
+uncertainty-awareness rate,pending,Requires real LLM outputs.
+privacy leakage in LLM outputs,pending,Requires real LLM outputs.
+mean triage usefulness score,pending,Requires human annotation.

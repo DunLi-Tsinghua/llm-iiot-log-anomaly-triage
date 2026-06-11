@@ -1,26 +1,22 @@
 % Source: results/tables/error_case_stratification.csv
 \begin{table*}[t]
 \centering
-\caption{RQ2 top BGL false-negative and false-positive evidence patterns. Counts are event-line counts within error windows.}
+\caption{RQ2 compact BGL false-negative and false-positive evidence patterns. Counts are event-line counts within error windows.}
 \label{tab:rq2-error-patterns}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{lllp{0.58\textwidth}r}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lllr}
 \toprule
-Case & Feature & Rank & Value & Count \\
+Case & Feature & Dominant pattern & Count \\
 \midrule
-FN & template & 1 & ciod: Error reading message prefix on CioStream socket to <*>, Link... & 18,283 \\
-FN & template & 2 & Kernel detected <*> integer alignment exceptions (<*>) iar <*>, dea... & 5,426 \\
-FN & component & 1 & KERNEL & 24,110 \\
-FN & component & 2 & APP & 23,594 \\
-FN & log level & 1 & FATAL & 24,235 \\
-FN & log level & 2 & INFO & 23,562 \\
-FP & template & 1 & Ido packet timeout & 74 \\
-FP & template & 2 & <*> ddr errors(s) detected and corrected on rank <*>, symbol <*>, b... & 57 \\
-FP & component & 1 & KERNEL & 132 \\
-FP & component & 2 & MMCS & 74 \\
-FP & log level & 1 & INFO & 131 \\
-FP & log level & 2 & ERROR & 74 \\
+FN & template & CioStream socket-prefix read failures & 18,283 \\
+FN & template & Kernel integer-alignment exceptions & 5,426 \\
+FN & component & KERNEL / APP & 24,110 / 23,594 \\
+FN & log level & FATAL / INFO & 24,235 / 23,562 \\
+FP & template & I/O packet timeout & 74 \\
+FP & template & Corrected DDR error reports & 57 \\
+FP & component & KERNEL / MMCS & 132 / 74 \\
+FP & log level & INFO / ERROR & 131 / 74 \\
 \bottomrule
 \end{tabular}
 \end{table*}
