@@ -1,0 +1,2 @@
+"""Log template extraction helpers."""
+

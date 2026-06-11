@@ -1,0 +1,83 @@
+{
+  "dataset": "BGL",
+  "window_kind": "line",
+  "window_size": 200,
+  "window_definition": "line_200",
+  "input_file": "C:\\Users\\lidun\\Desktop\\\u739b\u4e3d\u5c45\u91cc -- 2026\\llm-iiot-log-anomaly-triage\\data\\processed\\BGL_window_sensitivity\\line_200\\windows.csv",
+  "generated_at_utc": "2026-06-10T05:40:48+00:00",
+  "preparation_seconds": 30.164715999970213,
+  "results": [
+    {
+      "dataset": "BGL",
+      "split_mode": "random",
+      "feature": "event_counts",
+      "model": "linear_svm",
+      "n_train_windows": 16556,
+      "n_test_windows": 7096,
+      "n_train_anomaly": 1881,
+      "n_test_anomaly": 806,
+      "n_features": 29641,
+      "threshold_mode": "not_applicable",
+      "threshold": null,
+      "validation_windows": 0,
+      "validation_anomaly": 0,
+      "validation_f1": null,
+      "status": "ok",
+      "train_seconds": 2.465408799936995,
+      "warning_count": 1,
+      "warning_messages": [
+        "Liblinear failed to converge, increase the number of iterations."
+      ],
+      "accuracy": 0.9929537767756482,
+      "precision": 0.9796954314720813,
+      "recall": 0.9578163771712159,
+      "f1": 0.9686323713927227,
+      "roc_auc": 0.9942872810045484,
+      "pr_auc": 0.9920703767305964,
+      "avg_inference_latency_seconds_per_window": 7.168827956414277e-08,
+      "confusion_matrix": {
+        "tn": 6274,
+        "fp": 16,
+        "fn": 34,
+        "tp": 772
+      },
+      "experiment_type": "full_public_benchmark_result"
+    },
+    {
+      "dataset": "BGL",
+      "split_mode": "chronological",
+      "feature": "event_counts",
+      "model": "linear_svm",
+      "n_train_windows": 16556,
+      "n_test_windows": 7096,
+      "n_train_anomaly": 1794,
+      "n_test_anomaly": 893,
+      "n_features": 24686,
+      "threshold_mode": "not_applicable",
+      "threshold": null,
+      "validation_windows": 0,
+      "validation_anomaly": 0,
+      "validation_f1": null,
+      "status": "ok",
+      "train_seconds": 1.9431929000420496,
+      "warning_count": 1,
+      "warning_messages": [
+        "Liblinear failed to converge, increase the number of iterations."
+      ],
+      "accuracy": 0.9433483652762119,
+      "precision": 0.9044481054365733,
+      "recall": 0.6147816349384099,
+      "f1": 0.732,
+      "roc_auc": 0.8290530229656241,
+      "pr_auc": 0.6580215071283788,
+      "avg_inference_latency_seconds_per_window": 5.8765489799143767e-08,
+      "confusion_matrix": {
+        "tn": 6145,
+        "fp": 58,
+        "fn": 344,
+        "tp": 549
+      },
+      "experiment_type": "full_public_benchmark_result"
+    }
+  ]
+}

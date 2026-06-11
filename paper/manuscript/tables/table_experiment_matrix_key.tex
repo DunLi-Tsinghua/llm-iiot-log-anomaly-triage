@@ -1,0 +1,26 @@
+% Source: results/tables/experiment_matrix_full.csv
+\begin{table*}[t]
+\centering
+\caption{Strengthened edge-side experiment matrix: top three F1 rows for each dataset and split. FP/FN reports false positives and false negatives on the test partition.}
+\label{tab:experiment-matrix-key}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lll ll rrrrr r r}
+\toprule
+Dataset & Split & Feature & Model & Thr. & F1 & Prec. & Rec. & PR-AUC & MCC & Dim. & FP/FN \\
+\midrule
+BGL & Random & Event counts & Linear SVM & N/A & 0.9496 & 0.9766 & 0.9241 & 0.9478 & 0.9462 & 27,839 & 7/24 \\
+BGL & Random & Event n-grams & Linear SVM & N/A & 0.9450 & 0.9669 & 0.9241 & 0.9492 & 0.9411 & 240,191 & 10/24 \\
+BGL & Random & Event counts & Logistic Reg. & N/A & 0.9308 & 0.9475 & 0.9146 & 0.9264 & 0.9256 & 27,839 & 16/27 \\
+BGL & Chronological & Template TF--IDF & Logistic Reg. & N/A & 0.6563 & 0.9270 & 0.5080 & 0.6073 & 0.6737 & 29,420 & 10/123 \\
+BGL & Chronological & Event counts & Logistic Reg. & N/A & 0.6561 & 0.9688 & 0.4960 & 0.6736 & 0.6817 & 29,420 & 4/126 \\
+BGL & Chronological & Template TF--IDF & Random Forest & N/A & 0.6505 & 0.9918 & 0.4840 & 0.6534 & 0.6819 & 29,420 & 1/129 \\
+HDFS & Random & Template TF--IDF & Random Forest & N/A & 0.9985 & 0.9976 & 0.9994 & 1.0000 & 0.9985 & 54 & 12/3 \\
+HDFS & Random & Event counts & Random Forest & N/A & 0.9985 & 0.9978 & 0.9992 & 0.9999 & 0.9985 & 54 & 11/4 \\
+HDFS & Random & Event n-grams & Random Forest & N/A & 0.9971 & 0.9974 & 0.9968 & 0.9998 & 0.9970 & 1,582 & 13/16 \\
+HDFS & Chronological & Template TF--IDF & Random Forest & N/A & 0.9996 & 1.0000 & 0.9992 & 1.0000 & 0.9996 & 52 & 0/3 \\
+HDFS & Chronological & Event counts & Random Forest & N/A & 0.9991 & 1.0000 & 0.9981 & 1.0000 & 0.9990 & 52 & 0/7 \\
+HDFS & Chronological & Template TF--IDF & Logistic Reg. & N/A & 0.9985 & 0.9989 & 0.9981 & 0.9998 & 0.9985 & 52 & 4/7 \\
+\bottomrule
+\end{tabular}
+\end{table*}

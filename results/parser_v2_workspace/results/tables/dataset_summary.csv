@@ -1,0 +1,2 @@
+experiment_type,dataset,raw_log_file,label_file,window_type,n_log_lines,n_parsed_lines,n_malformed_lines,n_lines_without_timestamp,n_windows,n_normal_windows,n_anomaly_windows,n_anomaly_events,n_templates,parser,generated_at_utc
+full_public_benchmark_result,BGL,data\raw\BGL\BGL.log,first_column,time_300s,4747963,4747963,0,0,14501,13449,1052,348460,16492,regex_v2,2026-06-09T13:41:46+00:00

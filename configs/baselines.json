@@ -1,0 +1,25 @@
+{
+  "random_seed": 42,
+  "test_size": 0.3,
+  "features": [
+    "event_counts",
+    "template_tfidf",
+    "event_ngrams"
+  ],
+  "models": [
+    "logistic_regression",
+    "random_forest",
+    "linear_svm",
+    "isolation_forest"
+  ],
+  "logistic_regression_max_iter": 5000,
+  "linear_svm_max_iter": 5000,
+  "random_forest_n_estimators": 100,
+  "isolation_forest_n_estimators": 100,
+  "isolation_forest_contamination": "auto",
+  "event_ngram_range": [
+    1,
+    3
+  ]
+}
+

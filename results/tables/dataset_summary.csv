@@ -1,0 +1,3 @@
+experiment_type,dataset,raw_log_file,label_file,window_type,n_log_lines,n_parsed_lines,n_malformed_lines,n_lines_without_block,n_unlabeled_block_refs,n_windows,n_normal_windows,n_anomaly_windows,n_templates,parser,generated_at_utc,n_lines_without_timestamp,n_anomaly_events
+full_public_benchmark_result,HDFS,data\raw\HDFS\HDFS.log,data\raw\HDFS\anomaly_label.csv,block_session,11175629,11175629,0,0,0,575061,558223,16838,54,regex,2026-06-09T12:40:23+00:00,,
+full_public_benchmark_result,BGL,data\raw\BGL\BGL.log,first_column,time_300s,4747963,4713493,34470,,,14500,13448,1052,37173,regex,2026-06-09T12:51:41+00:00,34470.0,348460.0

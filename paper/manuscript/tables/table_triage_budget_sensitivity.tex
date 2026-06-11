@@ -1,0 +1,23 @@
+% Source: results/tables/triage_budget_sensitivity.csv
+\begin{table*}[t]
+\centering
+\caption{Triage budget sensitivity for selected windows. These are deterministic packaging and mock-schema checks, not real LLM quality measurements.}
+\label{tab:triage-budget-sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Policy & Budget & Call ratio & Avg. tokens & Total tokens & Repl./line & Evidence lines & JSON parse & Evid. cov. \\
+\midrule
+Mixed TP/FP/FN/uncertain & 10 & $1.696\times10^{-5}$ & 1248.10 & 12,481 & 8.27 & 236 & 1.0000 & 0.3750 \\
+Mixed TP/FP/FN/uncertain & 20 & $3.392\times10^{-5}$ & 1243.90 & 24,878 & 7.43 & 463 & 1.0000 & 0.4062 \\
+Mixed TP/FP/FN/uncertain & 38 & $6.445\times10^{-5}$ & 1261.03 & 47,919 & 7.25 & 820 & 1.0000 & 0.4342 \\
+Top score & 10 & $1.696\times10^{-5}$ & 1250.20 & 12,502 & 6.36 & 250 & 1.0000 & 0.3750 \\
+Top score & 20 & $3.392\times10^{-5}$ & 1315.80 & 26,316 & 6.71 & 500 & 1.0000 & 0.3750 \\
+Top score & 38 & $6.445\times10^{-5}$ & 1261.03 & 47,919 & 7.25 & 820 & 1.0000 & 0.4342 \\
+Uncertainty only & 10 & $1.696\times10^{-5}$ & 1335.20 & 13,352 & 7.00 & 239 & 1.0000 & 0.3750 \\
+Uncertainty only & 20 & $3.392\times10^{-5}$ & 1296.15 & 25,923 & 6.82 & 439 & 1.0000 & 0.3937 \\
+Uncertainty only & 38 & $6.445\times10^{-5}$ & 1261.03 & 47,919 & 7.25 & 820 & 1.0000 & 0.4342 \\
+\bottomrule
+\end{tabular}
+\end{table*}

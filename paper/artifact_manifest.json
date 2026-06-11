@@ -1,0 +1,33 @@
+{
+  "generated_from_existing_results_only": true,
+  "result_type_status_table": "paper/tables/table_9_result_type_status.csv",
+  "tables": [
+    "paper\\tables\\table_1_dataset_summary.csv",
+    "paper\\tables\\table_2_baseline_performance.csv",
+    "paper\\tables\\table_3_split_comparison.csv",
+    "paper\\tables\\table_4_parser_diagnostics.csv",
+    "paper\\tables\\table_5_triage_selection.csv",
+    "paper\\tables\\table_6_prompt_compression.csv",
+    "paper\\tables\\table_7_privacy_masking.csv",
+    "paper\\tables\\table_8_edge_cloud_efficiency.csv",
+    "paper\\tables\\table_9_result_type_status.csv"
+  ],
+  "figures": [
+    "paper\\figures\\figure_1_overall_framework.drawio",
+    "paper\\figures\\figure_2_stage1_stage2_pipeline.drawio",
+    "paper\\figures\\figure_3_prompt_compression_bar.pdf",
+    "paper\\figures\\figure_3_prompt_compression_bar.png",
+    "paper\\figures\\figure_3_prompt_compression_bar.svg",
+    "paper\\figures\\figure_4_bgl_random_vs_chronological.pdf",
+    "paper\\figures\\figure_4_bgl_random_vs_chronological.png",
+    "paper\\figures\\figure_4_bgl_random_vs_chronological.svg"
+  ],
+  "draft_sections": [
+    "paper\\draft_sections\\baseline_results.md",
+    "paper\\draft_sections\\dataset_description.md",
+    "paper\\draft_sections\\experimental_setup.md",
+    "paper\\draft_sections\\limitations.md",
+    "paper\\draft_sections\\method_overview.md",
+    "paper\\draft_sections\\triage_pipeline_design.md"
+  ]
+}

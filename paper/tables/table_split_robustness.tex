@@ -1,0 +1,38 @@
+% Source: results/tables/full_baseline_split_comparison.csv
+\begin{table*}[t]
+\centering
+\caption{Random versus chronological split robustness. Positive F1 drop means chronological performance is lower than random performance.}
+\label{tab:splitrobustness}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Feature & Model & Random F1 & Chronological F1 & F1 drop \\
+\midrule
+BGL & Event counts & Isolation Forest & 0.000 & 0.000 & 0.000 \\
+BGL & Event counts & Linear SVM & 0.950 & 0.649 & 0.301 \\
+BGL & Event counts & Logistic Regression & 0.931 & 0.656 & 0.275 \\
+BGL & Event counts & Random Forest & 0.911 & 0.630 & 0.281 \\
+BGL & Event n-grams & Isolation Forest & 0.000 & 0.000 & 0.000 \\
+BGL & Event n-grams & Linear SVM & 0.945 & 0.620 & 0.325 \\
+BGL & Event n-grams & Logistic Regression & 0.928 & 0.571 & 0.357 \\
+BGL & Event n-grams & Random Forest & 0.898 & 0.630 & 0.268 \\
+BGL & Template TF--IDF & Isolation Forest & 0.000 & 0.000 & 0.000 \\
+BGL & Template TF--IDF & Linear SVM & 0.889 & 0.642 & 0.247 \\
+BGL & Template TF--IDF & Logistic Regression & 0.879 & 0.656 & 0.222 \\
+BGL & Template TF--IDF & Random Forest & 0.928 & 0.651 & 0.277 \\
+HDFS & Event counts & Isolation Forest & 0.063 & 0.058 & 0.005 \\
+HDFS & Event counts & Linear SVM & 0.980 & 0.999 & -0.018 \\
+HDFS & Event counts & Logistic Regression & 0.980 & 0.997 & -0.017 \\
+HDFS & Event counts & Random Forest & 0.999 & 0.999 & -0.001 \\
+HDFS & Event n-grams & Isolation Forest & 0.032 & 0.003 & 0.029 \\
+HDFS & Event n-grams & Linear SVM & 0.991 & 0.997 & -0.006 \\
+HDFS & Event n-grams & Logistic Regression & 0.988 & 0.998 & -0.009 \\
+HDFS & Event n-grams & Random Forest & 0.997 & 0.995 & 0.002 \\
+HDFS & Template TF--IDF & Isolation Forest & 0.172 & 0.097 & 0.076 \\
+HDFS & Template TF--IDF & Linear SVM & 0.981 & 0.998 & -0.018 \\
+HDFS & Template TF--IDF & Logistic Regression & 0.977 & 0.999 & -0.022 \\
+HDFS & Template TF--IDF & Random Forest & 0.999 & 1.000 & -0.001 \\
+\bottomrule
+\end{tabular}
+\end{table*}

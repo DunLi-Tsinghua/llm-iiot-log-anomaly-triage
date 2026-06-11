@@ -1,0 +1,20 @@
+{
+  "figures": [
+    "paper/manuscript/figures/fig1_framework.pdf",
+    "paper/manuscript/figures/fig1_framework.svg",
+    "paper/manuscript/figures/fig2_experimental_pipeline.pdf",
+    "paper/manuscript/figures/fig2_experimental_pipeline.svg",
+    "paper/figures/fig_bgl_temporal_drop.pdf",
+    "paper/figures/fig_prompt_ablation.pdf"
+  ],
+  "tables": [
+    "paper\\tables\\table_full_baseline_matrix.tex",
+    "paper/tables/table_split_robustness.tex",
+    "paper/tables/table_parser_sensitivity.tex",
+    "paper/tables/table_ablation_features_models.tex",
+    "paper/tables/table_triage_budget.tex",
+    "paper/tables/table_prompt_privacy_ablation.tex",
+    "paper/tables/table_edge_cloud_efficiency.tex"
+  ],
+  "notes": "All derived from existing full HDFS/BGL and Stage 2D mock packaging artifacts; no 2k smoke-test data used."
+}

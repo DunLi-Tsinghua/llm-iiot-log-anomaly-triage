@@ -1,0 +1,55 @@
+dataset,rank_by_frequency,event_id,count,frequency_ratio,is_singleton,is_rare_count_le_5,rare_example_rank,template
+HDFS,1,E1,1723232,0.15419552671263514,False,False,,Receiving block <*> src: /<*> dest: /<*>
+HDFS,2,E5,1719741,0.15388315055913185,False,False,,BLOCK* NameSystem.addStoredBlock: blockMap updated: <*> is added to <*> size <*>
+HDFS,3,E3,1706679,0.15271435728584046,False,False,,PacketResponder <*> for block <*> terminating
+HDFS,4,E4,1706514,0.15269959301619623,False,False,,Received block <*> of size <*> from /<*>
+HDFS,5,E17,1402047,0.12545575734484385,False,False,,Deleting block <*> file <*>/<*>
+HDFS,6,E34,1396174,0.12493023882593096,False,False,,BLOCK* NameSystem.delete: <*> is added to invalidSet of <*>
+HDFS,7,E2,575061,0.05145670100537518,False,False,,BLOCK* NameSystem.allocateBlock: <*> <*>
+HDFS,8,E10,428726,0.03836258343937509,False,False,,<*> Served block <*> to /<*>
+HDFS,9,E37,356207,0.031873552710098015,False,False,,<*>:Got exception while serving <*> to /<*>:
+HDFS,10,E13,120036,0.010740871945552236,False,False,,Verification succeeded for <*>
+HDFS,11,E6,7097,0.000635042555546538,False,False,,Received block <*> src: /<*> dest: /<*> of size <*>
+HDFS,12,E7,6937,0.0006207256880127284,False,False,,<*>:Transmitted block <*> to /<*>
+HDFS,13,E11,6837,0.0006117776458040975,False,False,,BLOCK* ask <*> to replicate <*> to datanode(s) <*>
+HDFS,14,E12,6837,0.0006117776458040975,False,False,,<*> Starting thread to transfer block <*> to <*>
+HDFS,15,E35,5545,0.0004961689404685857,False,False,,Unexpected error trying to delete block <*>. BlockInfo not found in volumeMap.
+HDFS,16,E16,3226,0.00028866384165043417,False,False,,writeBlock <*> received exception java.io.IOException: Could not read from stream
+HDFS,17,E18,1464,0.00013099933793435698,False,False,,Receiving empty packet for block <*>
+HDFS,18,E36,1288,0.00011525078364716652,False,False,,BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <*> on <*> size <*> But it does not belong to any file.
+HDFS,19,E21,975,8.724341153415168e-05,False,False,,BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <*> on <*> size <*>
+HDFS,20,E8,165,1.4764269644241053e-05,False,False,,"<*> Starting thread to transfer block <*> to <*>, <*>"
+HDFS,21,E9,165,1.4764269644241053e-05,False,False,,BLOCK* ask <*> to replicate <*> to datanode(s) <*> <*>
+HDFS,22,E19,75,6.711031656473206e-06,False,False,,Exception in receiveBlock for block <*> java.io.IOException: Connection reset by peer
+HDFS,23,E20,75,6.711031656473206e-06,False,False,,writeBlock <*> received exception java.io.IOException: Connection reset by peer
+HDFS,24,E27,65,5.816227435610112e-06,False,False,,Changing block file offset of block <*> from <*> to <*> meta file offset to <*>
+HDFS,25,E26,49,4.3845406822291615e-06,False,False,,PacketResponder <*> for block <*> Interrupted.
+HDFS,26,E24,48,4.295060260142852e-06,False,False,,Exception in receiveBlock for block <*> java.io.EOFException
+HDFS,27,E25,47,4.205579838056543e-06,False,False,,writeBlock <*> received exception java.io.EOFException
+HDFS,28,E46,47,4.205579838056543e-06,False,False,,PendingReplicationMonitor timed out block <*>
+HDFS,29,E28,34,3.04233435093452e-06,False,False,,<*>:Exception writing block <*> to mirror <*>
+HDFS,30,E23,33,2.9528539288482106e-06,False,False,,PacketResponder <*> <*> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>]. <*> millis timeout left.
+HDFS,31,E22,22,1.968569285898807e-06,False,False,,PacketResponder <*> <*> Exception java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>]
+HDFS,32,E15,19,1.700128019639879e-06,False,False,,PacketResponder <*> <*> Exception java.io.EOFException
+HDFS,33,E29,16,1.4316867533809506e-06,False,False,,Exception in receiveBlock for block <*> java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>]. <*> millis timeout left.
+HDFS,34,E14,13,1.1632454871220224e-06,False,False,,writeBlock <*> received exception java.net.SocketTimeoutException
+HDFS,35,E38,11,9.842846429494035e-07,False,False,,PacketResponder <*> <*> Exception java.io.IOException: Connection reset by peer
+HDFS,36,E48,11,9.842846429494035e-07,False,False,,writeBlock <*> received exception java.io.IOException: Interrupted receiveBlock
+HDFS,37,E44,10,8.948042208630941e-07,False,False,,PacketResponder <*> <*> Exception java.nio.channels.ClosedByInterruptException
+HDFS,38,E47,10,8.948042208630941e-07,False,False,,writeBlock <*> received exception java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>]
+HDFS,39,E52,10,8.948042208630941e-07,False,False,,Adding an already existing block <*>
+HDFS,40,E32,9,8.053237987767848e-07,False,False,,"writeBlock <*> received exception java.io.IOException: Block <*> is valid, and cannot be written to."
+HDFS,41,E33,9,8.053237987767848e-07,False,False,,<*>:Failed to transfer <*> to <*> got java.io.IOException: Connection reset by peer
+HDFS,42,E41,8,7.158433766904753e-07,False,False,,Exception in receiveBlock for block <*> java.nio.channels.ClosedByInterruptException
+HDFS,43,E30,7,6.263629546041659e-07,False,False,,writeBlock <*> received exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>]. <*> millis timeout left.
+HDFS,44,E42,7,6.263629546041659e-07,False,False,,writeBlock <*> received exception java.nio.channels.ClosedByInterruptException
+HDFS,45,E31,6,5.368825325178565e-07,False,False,,PacketResponder <*> <*> Exception java.io.IOException: Broken pipe
+HDFS,46,E39,5,4.4740211043154706e-07,False,True,1,Exception in receiveBlock for block <*> java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>]
+HDFS,47,E40,5,4.4740211043154706e-07,False,True,2,writeBlock <*> received exception java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>]
+HDFS,48,E43,5,4.4740211043154706e-07,False,True,3,Reopen Block <*>
+HDFS,49,E49,5,4.4740211043154706e-07,False,True,4,PacketResponder <*> <*> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[closed]. <*> millis timeout left.
+HDFS,50,E51,5,4.4740211043154706e-07,False,True,5,writeBlock <*> received exception java.io.IOException: Broken pipe
+HDFS,51,E45,4,3.5792168834523766e-07,False,True,6,BLOCK* Removing block <*> from neededReplications as it does not belong to any file.
+HDFS,52,E53,3,2.6844126625892826e-07,False,True,7,Exception in receiveBlock for block <*> java.io.IOException: Broken pipe
+HDFS,53,E54,2,1.7896084417261883e-07,False,True,8,PacketResponder <*> <*> Exception java.io.IOException: The stream is closed
+HDFS,54,E50,1,8.948042208630941e-08,True,True,9,writeBlock <*> received exception java.net.NoRouteToHostException: No route to host

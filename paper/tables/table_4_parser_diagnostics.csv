@@ -1,0 +1,3 @@
+dataset,result_type,template_count,event_assignments,singleton_templates,singleton_ratio,rare_templates_count_le_5,rare_template_ratio,top_event_id,top_template_count,top_template,malformed_lines
+HDFS,full_public_benchmark_result,54,11175629,1,0.018518518518518517,9,0.16666666666666666,E1,1723232,Receiving block <*> src: /<*> dest: /<*>,0.0
+BGL,full_public_benchmark_result,37173,4747963,19388,0.5215613482904259,29602,0.7963306701100261,E3,1706751,generating core.<*>,34470.0

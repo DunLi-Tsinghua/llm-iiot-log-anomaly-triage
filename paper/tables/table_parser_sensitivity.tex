@@ -1,0 +1,17 @@
+% Source: results/tables/bgl_parser_v1_v2_comparison.csv
+\begin{table*}[t]
+\centering
+\caption{BGL parser sensitivity under random split. Rows report the best parser-v2 model within each feature family and compare it with the corresponding parser-v1 result.}
+\label{tab:parsersensitivity}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Feature & Model & v1 templates & v2 templates & v1 singletons & v2 singletons & v1 dim. & v2 dim. & v1 F1 & v2 F1 & $\Delta$F1 \\
+\midrule
+Event counts & Linear SVM & 37173 & 16492 & 0.522 & 0.764 & 27839 & 14484 & 0.950 & 0.948 & -0.001 \\
+Event n-grams & Linear SVM & 37173 & 16492 & 0.522 & 0.764 & 240191 & 64621 & 0.945 & 0.953 & 0.008 \\
+Template TF--IDF & Random Forest & 37173 & 16492 & 0.522 & 0.764 & 27839 & 14484 & 0.928 & 0.930 & 0.002 \\
+\bottomrule
+\end{tabular}
+\end{table*}

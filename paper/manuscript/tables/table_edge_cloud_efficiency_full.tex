@@ -1,0 +1,18 @@
+% Source: results/tables/edge_cloud_efficiency_full.csv
+\begin{table*}[t]
+\centering
+\caption{Edge-cloud call and token-efficiency estimates. Savings are deterministic ratio estimates, not measured real LLM latency or cost.}
+\label{tab:edge-cloud-efficiency-full}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Variant & Calls & Call ratio & Avg. tokens & Total tokens & Token saving & Repl./line & Leak \\
+\midrule
+Full cloud, all windows & 589,561 & $1.000\times10^{0}$ & 4506.34 & 2,656,763,558 & 0.0000\% & 0.0000 & 1.0000 \\
+Edge filtered, full prompt & 38 & $6.445\times10^{-5}$ & 4506.34 & 171,241 & 99.9936\% & 0.0000 & 1.0000 \\
+Edge filtered, compact prompt & 38 & $6.445\times10^{-5}$ & 1261.03 & 47,919 & 99.9982\% & 0.0000 & 1.0000 \\
+Edge filtered, compact + full masking & 38 & $6.445\times10^{-5}$ & 1261.03 & 47,919 & 99.9982\% & 6.1085 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

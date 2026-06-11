@@ -1,0 +1,20 @@
+% Source: results/tables/bgl_temporal_drift_analysis.csv
+\begin{table*}[t]
+\centering
+\caption{RQ1 BGL chronological temporal drift. Novelty is measured against templates observed in the training prefix.}
+\label{tab:rq1-temporal-drift}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+Segment & Windows & Anom. & Anom. rate & Novel windows & Unseen occ. & F1 & Recall & FP & FN \\
+\midrule
+1 & 725 & 8 & 1.1\% & 6.6\% & 71.2\% & 0.857 & 0.750 & 0 & 2 \\
+2 & 725 & 15 & 2.1\% & 8.4\% & 74.9\% & 0.800 & 0.667 & 0 & 5 \\
+3 & 725 & 71 & 9.8\% & 35.7\% & 63.4\% & 0.673 & 0.535 & 4 & 33 \\
+4 & 725 & 98 & 13.5\% & 88.7\% & 91.6\% & 0.595 & 0.449 & 6 & 54 \\
+5 & 725 & 25 & 3.4\% & 85.5\% & 46.9\% & 0.529 & 0.360 & 0 & 16 \\
+6 & 725 & 33 & 4.6\% & 54.8\% & 24.0\% & 0.755 & 0.606 & 0 & 13 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,49 @@
+{
+  "experiment_types": {
+    "smoke": "smoke_test_only_not_final_paper_result",
+    "full": "full_public_benchmark_result"
+  },
+  "datasets": {
+    "HDFS": {
+      "stage": "Stage 1B full benchmark",
+      "source": "LogHub / Zenodo HDFS_v1",
+      "source_url": "https://github.com/logpai/loghub/tree/master/HDFS",
+      "download_url": "https://zenodo.org/records/8196385/files/HDFS_v1.zip?download=1",
+      "required_files": [
+        "data/raw/HDFS/HDFS.log",
+        "data/raw/HDFS/anomaly_label.csv"
+      ],
+      "label_source": "anomaly_label.csv maps block/session IDs to normal/anomaly labels",
+      "preparation": "Slice logs by HDFS block ID and assign each block/session the label from anomaly_label.csv.",
+      "license_note": "Freely available for research or academic work through LogHub; cite LogHub and HDFS_v1 papers.",
+      "citation_note": "Wei Xu et al., SOSP 2009; Zhu et al., ISSRE 2023."
+    },
+    "BGL": {
+      "stage": "Stage 1B full benchmark",
+      "source": "LogHub / Zenodo BGL",
+      "source_url": "https://github.com/logpai/loghub/tree/master/BGL",
+      "download_url": "https://zenodo.org/records/8196385/files/BGL.zip?download=1",
+      "required_files": [
+        "data/raw/BGL/BGL.log"
+      ],
+      "label_source": "first column: '-' means normal/non-alert; any other value means alert/anomaly",
+      "preparation": "Parse BGL line fields and aggregate into fixed time windows.",
+      "license_note": "Freely available for research or academic work through LogHub; cite BGL and LogHub papers.",
+      "citation_note": "Oliner and Stearley, DSN 2007; Zhu et al., ISSRE 2023."
+    },
+    "ToN_IoT": {
+      "stage": "Stage 1B full benchmark",
+      "source": "Official/public ToN_IoT processed or Train_Test CSV files",
+      "source_url": "https://research.unsw.edu.au/projects/toniot-datasets",
+      "download_url": "manual_official_download",
+      "required_files": [
+        "data/raw/ToN_IoT/**/*.csv"
+      ],
+      "label_source": "detected CSV label column, preferably label/Label; binary 0/1 or normal/anomaly text labels",
+      "preparation": "Manual import of official processed or Train_Test CSV files only; pcap processing is out of scope.",
+      "license_note": "UNSW page grants free academic research use; commercial use requires asking the author; cite listed ToN_IoT papers.",
+      "citation_note": "Alsaedi et al., IEEE Access 2020; Booij et al., IEEE IoT Journal 2021; Moustafa et al. ToN_IoT papers listed by UNSW."
+    }
+  }
+}
+

@@ -1,0 +1,38 @@
+{
+  "result_type": "mock_debug_not_paper_result",
+  "prompt_version": "stage2_triage_v1",
+  "adapter": "mock",
+  "selection_per_category": {
+    "true_positive": 5,
+    "false_positive": 5,
+    "false_negative": 5,
+    "high_score_uncertain": 5
+  },
+  "max_evidence_lines_per_window": 25,
+  "max_top_templates": 10,
+  "random_seed": 42,
+  "compact_prompt": {
+    "enabled": true,
+    "prompt_version": "stage2b_compact_triage_v1",
+    "target_avg_token_estimate": 1500,
+    "pilot_selection_per_category": {
+      "true_positive": 3,
+      "false_positive": 3,
+      "false_negative": 2,
+      "high_score_uncertain": 2
+    },
+    "max_evidence_lines_per_window": 8,
+    "max_top_templates": 5,
+    "max_chars_per_evidence_line": 220,
+    "include_high_signal_lines_first": true,
+    "high_signal_levels": [
+      "ERROR",
+      "WARN",
+      "WARNING",
+      "FATAL",
+      "SEVERE",
+      "FAILURE"
+    ],
+    "rare_template_count_threshold": 5
+  }
+}

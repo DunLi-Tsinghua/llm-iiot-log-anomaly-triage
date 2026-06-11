@@ -1,0 +1,18 @@
+% Sources: results/triage/evidence_packages_original.jsonl, results/triage/evidence_packages_masked.jsonl, results/triage/prompt_packages.jsonl, results/triage/prompt_packages_compact_full.jsonl, results/tables/table_mock_triage_sanity.csv
+\begin{table*}[t]
+\centering
+\caption{Prompt compression and privacy masking ablation. Rows marked as estimates are packaging measurements only and are not real LLM evaluations.}
+\label{tab:promptprivacyablation}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrl}
+\toprule
+Variant & Avg. tokens & Repl./line & Reduction vs. full masked & Evidence cov. & Status \\
+\midrule
+No masking, full local evidence estimate & 2276.4 & 0.000 & -- & -- & local estimate only \\
+Masking v1, full evidence prompt & 4507.1 & 7.248 & 0.00\% & -- & masked package \\
+Compact masked prompt & 1261.9 & 7.248 & 72.00\% & 0.434 & mock dry run \\
+High-signal-line-only masked estimate & 2078.4 & 7.951 & 53.89\% & -- & packaging estimate \\
+\bottomrule
+\end{tabular}
+\end{table*}

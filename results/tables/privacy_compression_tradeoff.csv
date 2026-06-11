@@ -1,0 +1,9 @@
+rq,axis,masking_variant,prompt_variant,avg_token_count,token_unit,residual_leakage_rate,evidence_coverage_rate,schema_success_rate,mock_mode,result_type,basis
+RQ5,masking,no_masking,not_rebuilt_for_masking_axis,39.13536585365853,evidence_line_tokens,1.0,,,True,mock_debug_not_paper_result,privacy_ablation.csv
+RQ5,masking,basic_masking,not_rebuilt_for_masking_axis,32.29390243902439,evidence_line_tokens,0.373328009582751,,,True,mock_debug_not_paper_result,privacy_ablation.csv
+RQ5,masking,full_masking,not_rebuilt_for_masking_axis,35.61585365853659,evidence_line_tokens,0.0,,,True,mock_debug_not_paper_result,privacy_ablation.csv
+RQ5,prompt,full_masking,full_evidence_prompt,4506.3421052631575,prompt_tokens,0.0,0.2172898154477101,1.0,True,mock_debug_not_paper_result,prompt_ablation.csv with full masking
+RQ5,prompt,full_masking,compact_prompt,1261.0263157894738,prompt_tokens,0.0,0.4342105263157895,1.0,True,mock_debug_not_paper_result,prompt_ablation.csv with full masking
+RQ5,prompt,full_masking,high_signal_lines_only,1076.3684210526317,prompt_tokens,0.0,0.7007518796992481,1.0,True,mock_debug_not_paper_result,prompt_ablation.csv with full masking
+RQ5,prompt,full_masking,rare_template_first,1251.078947368421,prompt_tokens,0.0,0.4342105263157895,1.0,True,mock_debug_not_paper_result,prompt_ablation.csv with full masking
+RQ5,prompt,full_masking,error_warn_fatal_first,1257.3947368421052,prompt_tokens,0.0,0.4342105263157895,1.0,True,mock_debug_not_paper_result,prompt_ablation.csv with full masking

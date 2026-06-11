@@ -1,0 +1,17 @@
+% Source: results/tables/table_edge_cloud_efficiency.csv
+\begin{table*}[t]
+\centering
+\caption{Edge-cloud efficiency estimates for sending only selected suspicious windows to semantic triage. Latency and cost are not real LLM measurements.}
+\label{tab:edgecloudefficiency}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Dataset & Full windows & Selected & Edge call ratio & Call saving & Edge tokens & Token saving & Repl./line \\
+\midrule
+ALL & 589561 & 38 & 0.00006445 & 99.9936\% & 54945 & 99.9940\% & 7.248 \\
+BGL & 14500 & 20 & 0.00137931 & 99.8621\% & 26950 & 99.8621\% & 8.824 \\
+HDFS & 575061 & 18 & 0.00003130 & 99.9969\% & 27995 & 99.9969\% & 5.951 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,4 @@
+masking_variant,evidence_lines,sensitive_token_count_before,sensitive_token_count_after,mask_replacements_total,replacements_per_line,avg_tokens_before,avg_tokens_after,token_impact_ratio,leakage_residual_rate
+no_masking,820,5009,5009,0,0.0,39.135365853658534,39.135365853658534,0.0,1.0
+basic_masking,820,5009,1870,3139,3.828048780487805,39.135365853658534,32.29390243902439,-0.17481536879498924,0.37332800958275103
+full_masking,820,5009,0,5009,6.1085365853658535,39.135365853658534,35.61585365853659,-0.08993175656726185,0.0

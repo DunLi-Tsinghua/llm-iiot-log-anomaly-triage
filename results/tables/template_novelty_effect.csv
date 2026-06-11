@@ -1,0 +1,3 @@
+rq,dataset,split_mode,template_group,n_windows,anomaly_windows,anomaly_ratio,avg_unseen_unique_templates,avg_unseen_template_ratio,precision,recall,f1,tp,fp,fn,tn
+RQ3,BGL,chronological,contains_unseen,2028,215,0.10601577909270217,9.991617357001973,0.8541686229071658,0.9795918367346939,0.44651162790697674,0.6134185303514377,96,2,119,1811
+RQ3,BGL,chronological,seen_only,2322,35,0.015073212747631352,0.0,0.0,0.7948717948717948,0.8857142857142857,0.8378378378378378,31,8,4,2279

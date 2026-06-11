@@ -1,0 +1,2 @@
+result_type,num_windows,json_parse_rate,schema_field_rate,evidence_coverage_rate,privacy_masking_rate_per_evidence_line,hallucination_flag_rate,avg_prompt_token_estimate,avg_output_token_estimate,avg_tokens_per_window_estimate,avg_latency_seconds_per_window
+mock_debug_not_paper_result,38,1.0,1.0,0.21728981544771017,7.670172020961493,0.0,4506.3421052631575,139.0,4645.3421052631575,1.7105255545558113e-05

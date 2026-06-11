@@ -1,0 +1,24 @@
+% Source: results/tables/triage_policy_budget_analysis.csv
+\begin{table*}[t]
+\centering
+\caption{RQ4 triage policy-budget comparison. Token, privacy, and evidence-coverage values are deterministic estimates from Stage 2D mock/package artifacts, not real LLM measurements.}
+\label{tab:rq4-triage-policy}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Policy & Budget & Calls & Call ratio & Prompt tokens & Privacy repl. & Evid. cov. & Cand. anom. cov. & Anom. \\
+\midrule
+full cloud & 38 & 589,561 & $1.000\times10^{0}$ & 2656763558 & 92204237 & 0.434 & 1.0000 & 17890 \\
+top score & 38 & 38 & $6.445\times10^{-5}$ & 47919 & 5943 & 0.410 & 0.0065 & 35 \\
+uncertainty only & 38 & 38 & $6.445\times10^{-5}$ & 47919 & 5943 & 0.428 & 0.0009 & 5 \\
+fp fn balanced & 38 & 38 & $6.445\times10^{-5}$ & 47919 & 5943 & 0.375 & 0.0035 & 19 \\
+mixed tp fp fn uncertain & 38 & 38 & $6.445\times10^{-5}$ & 47919 & 5943 & 0.399 & 0.0034 & 18 \\
+full cloud & 100 & 589,561 & $1.000\times10^{0}$ & 2656763558 & 92204237 & 0.434 & 1.0000 & 17890 \\
+top score & 100 & 100 & $1.696\times10^{-4}$ & 126103 & 15639 & 0.411 & 0.0181 & 97 \\
+uncertainty only & 100 & 100 & $1.696\times10^{-4}$ & 126103 & 15639 & 0.425 & 0.0054 & 29 \\
+fp fn balanced & 100 & 46 & $7.802\times10^{-5}$ & 58007 & 7194 & 0.375 & 0.0050 & 27 \\
+mixed tp fp fn uncertain & 100 & 100 & $1.696\times10^{-4}$ & 126103 & 15639 & 0.403 & 0.0093 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table*}

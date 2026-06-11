@@ -1,0 +1,21 @@
+% Source: results/tables/bgl_window_sensitivity.csv
+\begin{table*}[t]
+\centering
+\caption{BGL window-size sensitivity. The best random and chronological configurations are read from the saved sensitivity artifact.}
+\label{tab:bgl-window-sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrr l r l r}
+\toprule
+Window & Windows & Anom. rate & Best random F1 & Random cfg. & Best chron. F1 & Chron. cfg. & Prep. s \\
+\midrule
+line\_20 & 236,005 & 8.59\% & 0.9984 & Event counts/Linear SVM & 0.4912 & Event counts/Linear SVM & 41.0 \\
+line\_50 & 94,450 & 9.31\% & 0.9960 & Event counts/Linear SVM & 0.5415 & Event counts/Linear SVM & 0.0 \\
+line\_100 & 47,253 & 10.16\% & 0.9864 & Event counts/Linear SVM & 0.6001 & Event counts/Linear SVM & 31.3 \\
+line\_200 & 23,652 & 11.36\% & 0.9686 & Event counts/Linear SVM & 0.7320 & Event counts/Linear SVM & 30.2 \\
+time\_60 & 27,654 & 6.54\% & 0.9542 & Event counts/Linear SVM & 0.5662 & Event counts/Linear SVM & 59.5 \\
+time\_300 & 14,500 & 7.26\% & 0.9496 & Event counts/Linear SVM & 0.6489 & Event counts/Linear SVM & 0.0 \\
+time\_600 & 10,492 & 8.77\% & 0.9370 & Event counts/Linear SVM & 0.6804 & Event counts/Linear SVM & 57.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}

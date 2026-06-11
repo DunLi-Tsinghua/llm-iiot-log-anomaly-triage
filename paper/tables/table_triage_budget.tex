@@ -1,0 +1,17 @@
+% Sources: results/triage/prompt_packages_compact.jsonl, results/triage/prompt_packages_compact_full.jsonl, results/triage/evidence_packages_masked.jsonl, results/tables/triage_pilot_evaluation.csv, results/tables/table_mock_triage_sanity.csv
+\begin{table*}[t]
+\centering
+\caption{Triage budget sensitivity using selected-window evidence packages. The 20-window row is packaging-only because no separate mock outputs were generated for that exact budget.}
+\label{tab:triagebudget}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Mode & Windows & Call ratio & Avg. prompt tokens & Total prompt tokens & Privacy repl. & Repl./line & JSON parse & Evidence cov. \\
+\midrule
+mock dry run & 10 & 0.00001696 & 1259.5 & 12595 & 1712 & 7.542 & 1.000 & 0.438 \\
+packaging only & 20 & 0.00003392 & 1209.8 & 24196 & 3299 & 7.930 & -- & -- \\
+mock dry run & 38 & 0.00006445 & 1261.9 & 47952 & 5943 & 7.248 & 1.000 & 0.434 \\
+\bottomrule
+\end{tabular}
+\end{table*}

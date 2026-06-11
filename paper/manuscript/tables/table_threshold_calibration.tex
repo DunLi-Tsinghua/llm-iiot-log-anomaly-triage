@@ -1,0 +1,22 @@
+% Source: results/tables/threshold_calibration.csv
+\begin{table*}[t]
+\centering
+\caption{Threshold-calibration summary for Isolation Forest and Logistic Regression. Rows show the best F1 policy for each dataset, split, and model.}
+\label{tab:threshold-calibration}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lll ll r rrrr}
+\toprule
+Dataset & Split & Model & Feature & Policy & Threshold & F1 & Prec. & Rec. & PR-AUC \\
+\midrule
+BGL & Random & Isolation Forest & Event counts & Validation F1 & -0.1996 & 0.1747 & 0.1202 & 0.3196 & 0.0872 \\
+BGL & Random & Logistic Reg. & Event counts & Default & 0.5 & 0.9429 & 0.9731 & 0.9146 & 0.9357 \\
+BGL & Chronological & Isolation Forest & Event counts & Validation F1 & -0.2001 & 0.3693 & 0.3836 & 0.3560 & 0.2095 \\
+BGL & Chronological & Logistic Reg. & Event counts & Validation F1 & 0.1664 & 0.6684 & 0.9485 & 0.5160 & 0.6149 \\
+HDFS & Random & Isolation Forest & Template TF--IDF & Validation F1 & 0.126 & 0.5260 & 0.4582 & 0.6173 & 0.3390 \\
+HDFS & Random & Logistic Reg. & Event n-grams & Validation F1 & 0.9305 & 0.9953 & 0.9943 & 0.9962 & 0.9985 \\
+HDFS & Chronological & Isolation Forest & Template TF--IDF & Validation F1 & 0.1265 & 0.7367 & 0.8278 & 0.6637 & 0.6401 \\
+HDFS & Chronological & Logistic Reg. & Event n-grams & Default & 0.5 & 0.9887 & 0.9992 & 0.9785 & 0.9970 \\
+\bottomrule
+\end{tabular}
+\end{table*}

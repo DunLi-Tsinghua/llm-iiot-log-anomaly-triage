@@ -1,0 +1,26 @@
+% Source: results/tables/parser_sensitivity_full.csv
+\begin{table*}[t]
+\centering
+\caption{BGL parser sensitivity. Each row is the best model within a parser, split, and feature family; Drain3 is recorded in the artifact as unavailable and is not included in the metric rows.}
+\label{tab:parser-sensitivity-full}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llllrrrrrr}
+\toprule
+Parser & Split & Feature & Model & F1 & PR-AUC & Dim. & Templates & Singletons & Singleton ratio \\
+\midrule
+regex\_v1 & Random & Event counts & Linear SVM & 0.9496 & 0.9478 & 27,839 & 37,173 & 19,388 & 0.5216 \\
+regex\_v1 & Random & Event n-grams & Linear SVM & 0.9450 & 0.9492 & 240,191 & 37,173 & 19,388 & 0.5216 \\
+regex\_v1 & Random & Template TF--IDF & Random Forest & 0.9277 & 0.9676 & 27,839 & 37,173 & 19,388 & 0.5216 \\
+regex\_v1 & Chronological & Event counts & Logistic Reg. & 0.6561 & 0.6736 & 29,420 & 37,173 & 19,388 & 0.5216 \\
+regex\_v1 & Chronological & Event n-grams & Random Forest & 0.6301 & 0.6671 & 265,517 & 37,173 & 19,388 & 0.5216 \\
+regex\_v1 & Chronological & Template TF--IDF & Logistic Reg. & 0.6563 & 0.6073 & 29,420 & 37,173 & 19,388 & 0.5216 \\
+regex\_v2 & Random & Event counts & Linear SVM & 0.9484 & 0.9324 & 14,484 & 16,492 & 12,608 & 0.7645 \\
+regex\_v2 & Random & Event n-grams & Linear SVM & 0.9527 & 0.9599 & 64,621 & 16,492 & 12,608 & 0.7645 \\
+regex\_v2 & Random & Template TF--IDF & Random Forest & 0.9295 & 0.9678 & 14,484 & 16,492 & 12,608 & 0.7645 \\
+regex\_v2 & Chronological & Event counts & Logistic Reg. & 0.6561 & 0.6518 & 15,013 & 16,492 & 12,608 & 0.7645 \\
+regex\_v2 & Chronological & Event n-grams & Random Forest & 0.6339 & 0.6567 & 65,980 & 16,492 & 12,608 & 0.7645 \\
+regex\_v2 & Chronological & Template TF--IDF & Logistic Reg. & 0.6563 & 0.6027 & 15,013 & 16,492 & 12,608 & 0.7645 \\
+\bottomrule
+\end{tabular}
+\end{table*}

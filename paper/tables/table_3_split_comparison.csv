@@ -1,0 +1,5 @@
+experiment_type,validation_type,dataset,split_mode,feature,model,accuracy,precision,recall,f1,roc_auc,pr_auc,n_train_windows,n_test_windows,n_train_anomaly,n_test_anomaly,n_features,warning_count
+full_public_benchmark_result,stage1b_plus_split_comparison,BGL,chronological,template_tfidf,logistic_regression,0.9694252873563218,0.927007299270073,0.508,0.6563307493540053,0.8573229268292684,0.6073276268133291,10150,4350,802,250,29420,0
+full_public_benchmark_result,stage1b_plus_split_comparison,BGL,random,event_counts,linear_svm,0.9928735632183908,0.9765886287625418,0.9240506329113924,0.9495934959349592,0.9811150317240168,0.9477669773562142,10150,4350,736,316,27839,1
+full_public_benchmark_result,stage1b_plus_split_comparison,HDFS,chronological,template_tfidf,random_forest,0.9999826105102076,1.0,0.999194198227236,0.9995969367190648,0.999999732664479,0.9999881345667048,402543,172518,13115,3723,52,0
+full_public_benchmark_result,stage1b_plus_split_comparison,HDFS,random,template_tfidf,random_forest,0.999913053055026,0.9976284584980236,0.9994060582062958,0.9985164672139256,0.9999986363327938,0.9999510692943928,402542,172519,11787,5051,54,0

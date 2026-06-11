@@ -1,0 +1,381 @@
+\documentclass[lettersize,journal]{IEEEtran}
+\ifCLASSINFOpdf
+\else
+\fi
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{colortbl}
+\definecolor{ceblue}{rgb}{ .608,  .761,  .902}
+\definecolor{cellblue}{RGB}{102,  178,  255}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\hyphenation{op-tical net-works semi-conduc-tor}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{color}
+\usepackage{amssymb}
+\usepackage{subfigure}
+\usepackage{fancyhdr}
+\usepackage{epic}
+\usepackage{eepic}
+\usepackage{threeparttable}
+\usepackage{amscd}
+\usepackage{here}
+\usepackage{lscape}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{comment}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{extarrows}
+\usepackage{subcaption}
+\definecolor{LightCyan}{rgb}{0.92,1,1}
+\usepackage{tikz,xcolor,hyperref}
+
+\definecolor{lime}{HTML}{A6CE39}
+\DeclareRobustCommand{\orcidicon}{%
+	\begin{tikzpicture}
+		\draw[lime, fill=lime] (0,0)
+		circle [radius=0.16]
+		node[white] {{\fontfamily{qag}\selectfont \tiny ID}};
+		\draw[white, fill=white] (-0.0625,0.095)
+		circle [radius=0.007];
+	\end{tikzpicture}
+	\hspace{-2mm}
+}
+
+\foreach \x in {A, ..., Z}{%
+	\expandafter\xdef\csname orcid\x\endcsname{\noexpand\href{https://orcid.org/\csname orcidauthor\x\endcsname}{\noexpand\orcidicon}}
+}
+
+\newcommand{\orcidauthorA}{0000-0002-1986-7144}
+\newcommand{\orcidauthorL}{0000-0001-5755-7115}
+\newcommand{\orcidauthorN}{0000-0003-2962-192X}
+\newcommand{\orcidauthorR}{0000-0001-5441-9665}
+\newcommand{\orcidauthorZ}{0000-0002-6851-0117}
+\newcommand{\orcidauthorK}{0000-0003-1381-4364}
+\newcommand{\orcidauthorP}{0000-0002-6747-6367}
+\newcommand{\orcidauthorM}{0000-0003-4119-7340}
+\newcommand{\orcidauthorH}{0000-0002-5883-3780}
+\newcommand{\orcidauthorB}{0000-0001-8861-5461}
+\newcommand{\orcidauthorW}{0000-0002-5074-1363}
+
+\newcommand{\resulttype}[1]{\texttt{#1}}
+\newcommand{\artifact}[1]{\texttt{#1}}
+\hypersetup{hidelinks}
+
+\begin{document}
+\title{LLM-Assisted Semantic Triage for Privacy-Aware Edge-Cloud Industrial IoT Log Anomaly Detection}
+
+\author{
+Dun Li\orcidA{}, %\textit{Student Member, IEEE},
+Hongzhi Li\orcidH{},
+Noel Crespi\orcidN{},
+Wei Liang\orcidW{}
+
+\thanks{
+Dun Li is with the Department of Industrial Engineering, Tsinghua University, China, and Samovar, Telecom SudParis, Institut Polytechnique de Paris, 91120 Palaiseau, France. E-mail:lidunshmtu@outlook.com
+}
+
+\thanks{
+Hongzhi Li is with the College of Big Data and Artificial Intelligence, Chizhou University, Chizhou 247100, China. Email: pickpickup@sohu.com
+}
+
+\thanks{
+Noel Crespi is with Samovar, Telecom SudParis, Institut Polytechnique de Paris, 91120 Palaiseau, France. Email: noel.crespi@mines-telecom.fr
+}
+
+\thanks{
+Wei Liang is with the School of Computer Science and Engineering, Hunan University of Science and Technology, and Hunan Key Laboratory for Service Computing and Novel Software Technology, China. E-mail: wliang@hnust.edu.cn
+}
+
+\thanks{
+Corresponding Authors: Noel Crespi, Hongzhi Li}
+}
+
+\markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2015}%
+{Li \MakeLowercase{\textit{et al.}}: LLM-Assisted Semantic Triage for Privacy-Aware Edge-Cloud IIoT Log Anomaly Detection}
+
+\maketitle
+
+\begin{abstract}
+Industrial Internet of Things (IIoT) systems rely on large volumes of operational logs for fault detection and incident response, yet raw log streams often contain sensitive identifiers and are too large to send wholesale to cloud-based diagnostic services. This paper studies an edge-cloud architecture in which lightweight anomaly detectors first filter public HDFS and BGL benchmark logs, and only suspicious windows are transformed into masked, compact evidence packages for semantic triage. On the full public HDFS benchmark, the best chronological edge-side detector reaches an F1 score of 0.9996, indicating strong and stable behavior under block-session labeling. BGL is more challenging: the best random-split F1 is 0.9496, but the best chronological F1 falls to 0.6563, exposing temporal robustness and parser-stability risks. The downstream triage layer is evaluated as a reproducibility dry run: it compresses prompts from 4506.34 to 1261.03 estimated tokens on average, a 67.14\% reduction in the prompt-compression artifact, records 7.2476 privacy replacements per evidence line, and estimates 99.9936\% cloud-call saving and 99.9982\% compact-token saving when compared with sending all benchmark windows to a cloud model. These triage measurements are engineering feasibility results only; real LLM diagnostic performance, latency, cost, and operator benefit are not claimed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Industrial Internet of Things, log anomaly detection, LogHub, HDFS, BGL, semantic triage, privacy masking, edge-cloud computing
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\IEEEPARstart{I}{ndustrial} Internet of Things (IIoT), cloud-edge platforms, and high-performance computing environments increasingly depend on logs to detect failures, localize operational faults, and support incident response. Recent practitioner and industry studies reinforce that log anomaly detection is shaped not only by model accuracy but also by deployability, alert usefulness, and large-scale cloud operational constraints \cite{ma2025practitionersLogAD,islam2025largeScaleCloudAD}. The scale of these logs makes manual inspection impractical, while their contents often include timestamps, node identifiers, IP addresses, ports, paths, block IDs, and other sensitive or highly variable fields. Recent surveys on intelligent IoT and trustworthy edge intelligence further emphasize that security, privacy, reliability, and transparency must be handled together in edge-cloud deployments \cite{aouedi2025intelligentIot,wang2025trustworthyEdgeIntelligence}. A practical IIoT log analysis system must therefore balance three requirements: reliable edge-side detection, privacy-aware evidence handling, and interpretable downstream triage.
+
+IIoT deployments are also increasingly connected with digital-twin and distributed-trust infrastructures, where operational evidence, data ownership, and access-control context interact more tightly than in traditional offline log analysis \cite{li2025blockchainDigitalTwin}. This makes privacy-aware evidence routing a system-level requirement rather than a cosmetic preprocessing step.
+
+Conventional benchmark reporting often focuses on a single random train/test split. That is useful, but incomplete. Recent empirical studies show that model family, feature representation, and experimental design choices can materially affect log-anomaly conclusions \cite{yu2024deepClassicalLog,wu2023logRepresentation,ali2025mlLogADStudy}. In production-like log streams, temporal ordering and parser stability can matter as much as aggregate F1. A model that performs well under random splitting may generalize poorly when evaluated chronologically, especially if log templates are fragmented or repeated patterns leak across time. This issue is particularly important for edge-cloud deployments, where an edge detector decides which evidence is sufficiently suspicious to leave the local environment.
+
+This paper proposes and evaluates a two-stage architecture for privacy-aware edge-cloud log anomaly analysis. The first stage is an edge-side anomaly detection pipeline over full public HDFS and BGL benchmarks. It parses logs into event templates, constructs sessions or time windows, builds event-count, template TF--IDF, and event n-gram features, and evaluates Logistic Regression, Random Forest, Linear SVM, and Isolation Forest. The second stage is a semantic triage pipeline, motivated by recent work on LLM-enriched log events and rule-enhanced LLM log analysis \cite{he2024llmelog,huang2025logrules}. It does not train or rescore the detector; instead, it selects suspicious windows, masks sensitive fields, compresses the evidence package, and validates the structure of downstream diagnostic JSON outputs.
+
+The design target is not a cloud-only log-anomaly detector. In an industrial setting, a cloud-only design is undesirable even when it is technically feasible, because it moves many normal operational windows across an organizational boundary and can expose hostnames, node IDs, addresses, paths, and failure contexts that are meaningful to an attacker or to a third-party service provider. Conversely, a purely local detector may provide a binary alert but little semantic support for an operator who needs to understand whether a window is an application failure, a network disruption, a hardware symptom, or a likely false alarm. The proposed framework therefore treats the edge model as a selective gate and the downstream language-model interface as an evidence summarization channel. This separation is central to the evaluation: the edge stage must be judged by detection robustness, while the triage stage must be judged by selection efficiency, masking behavior, prompt budget, and evidence retention before any real LLM diagnostic study is claimed.
+
+The evaluation also addresses a common benchmark weakness. Random splits can overstate readiness when log templates repeat across time, because the train and test portions may contain nearly identical operational patterns. Chronological splits are closer to deployment: the model is trained on earlier behavior and tested on later behavior, where software state, fault modes, maintenance activity, and parser-normalization artifacts may differ. The paper therefore uses HDFS as a stability reference and BGL as a stress case. HDFS remains nearly saturated under chronological validation, whereas BGL exposes the specific failure mechanisms that an edge-cloud architecture must handle: temporal drift, unseen templates, hard low-confidence windows, and parser fragmentation.
+
+The study deliberately separates measured detection results from triage feasibility results. The HDFS and BGL detection metrics are reported as \resulttype{full\_public\_benchmark\_result}. The triage outputs in this manuscript are deterministic mock dry-run outputs tagged \resulttype{mock\_debug\_not\_paper\_result}. No result tagged \resulttype{real\_llm\_pilot\_result} is available, and the paper does not claim real LLM diagnostic quality, latency, cost, or operator benefit.
+
+The main contributions are as follows:
+\begin{itemize}
+    \item We evaluate lightweight edge-side anomaly detection on full public HDFS and BGL benchmark data, with random and chronological split reporting.
+    \item We show that HDFS remains strong under chronological validation, while BGL suffers a substantial chronological performance drop.
+    \item We quantify parser stability risks, including high BGL template and singleton counts, and compare BGL parser v1 and parser v2 diagnostics using existing full-data artifacts.
+    \item We design a privacy-aware triage pipeline that masks sensitive evidence, compresses prompts, and estimates edge-cloud call and token savings for selected suspicious windows.
+    \item We provide release-oriented documentation that separates reproducible code and processed artifacts from raw third-party data that require license review.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+\subsection{Public Log Benchmarks and Evaluation Protocols}
+Public log anomaly detection research frequently uses LogHub datasets and benchmark resources \cite{zhu2023loghub,loghub_zenodo_2023}. HDFS traces are associated with mining console logs for large-scale system problem detection \cite{xu2009detecting}, while BGL is derived from supercomputer system log analysis \cite{oliner2007supercomputers}. These datasets are useful precisely because they stress different aspects of the pipeline: HDFS provides block-level session labels, whereas BGL contains time-ordered operational logs with first-column anomaly labels.
+
+Benchmark protocol is therefore part of the research problem. Random splits support common comparisons, but they can distribute repeated templates and related operational states across both partitions. Chronological splits better approximate deployment, where a model trained on earlier logs must process later behavior. This manuscript uses both: random splits provide an upper-bound anchor, while chronological splits expose temporal drift, parser instability, and unseen-template effects.
+
+\subsection{Log Parsing and Template Stability}
+Log parsing converts raw text into templates and event IDs. Drain is a representative online parser using a fixed-depth parse tree \cite{he2017drain}. Recent work has revisited parsing through semantic parsers, prompt-based few-shot learning, LLM-assisted parsing, large-scale evaluation, and pre-trained language model formulations \cite{huo2023semparser,le2023logppt,le2023chatgptLogParsing,jiang2024logParsingEvaluation,zhong2024logparserllm,le2025semanticLogParsing}. The framework evaluated here uses deterministic regex normalization rather than claiming a Drain implementation. This keeps the pipeline reproducible, but BGL diagnostics show that parser fragmentation remains a robustness threat.
+
+The parser issue is not merely an implementation detail. Most lightweight detectors represent a window as counts, template IDs, n-grams, or template-weighted sparse features, and parsing choices can affect downstream deep anomaly detection \cite{khan2024impactLogParsing}. If a parser splits related messages into many rare templates, the model sees a shifting feature space. Random splits can hide this effect when rare templates appear in both partitions; chronological splits expose newly appearing templates with no learned association to earlier anomaly labels. This is why the evaluation treats template novelty and parser sensitivity as first-order questions.
+
+\subsection{Log Anomaly Detection Models}
+DeepLog and LogAnomaly represent influential deep or semantic log anomaly detection directions \cite{du2017deeplog,meng2019loganomaly}. Recent variants explore self-supervised objectives, cross-system meta-learning, model collaboration, weak labels, and semantic log-entity graphs \cite{xie2024logsd,zhang2024metalog,zhu2025cola,he2025weaklySupervisedLog,chu2025semanticEntityGraph}. Together, they broaden the design space beyond template-count baselines by learning sequential, semantic, transferable, or collaborative representations.
+
+The edge-cloud setting changes the comparison target. This paper does not build a deep-learning leaderboard or replace specialized log-anomaly models. Instead, it asks whether transparent, lightweight models can serve as edge filters before privacy-aware cloud triage. Their errors can be stratified by time, confidence, template novelty, and parser instability, which directly determines which windows should be retained, masked, compressed, and escalated.
+
+\subsection{LLM-Assisted Log Analysis and Privacy-Aware Triage}
+LLM-based log analysis has recently been explored through GPT-style anomaly detection, prompt-based interpretation, and domain-knowledge adaptation \cite{han2023loggpt,liu2024interpretableLogPrompt,ji2025domainKnowledgeLogLLM}. These studies suggest that language models can help interpret operational evidence, but they also raise questions about prompt size, evidence selection, privacy exposure, and evaluation protocol. This work takes a narrower stance: the LLM component is a downstream triage interface for masked evidence, not a replacement for the edge detector. Since real LLM pilot outputs are unavailable, triage results are limited to prompt-size, privacy-masking, schema, and edge-cloud efficiency measurements.
+
+This positioning differs from work that asks a language model to classify every log line or window. The proposed use case assumes that language-model calls are scarce, privacy-sensitive, and justified only after a local filter identifies a small candidate set. Consequently, the relevant questions are not only ``what is the best aggregate F1?'' but also ``which failures does the edge filter miss?'', ``when do unseen templates break recall?'', ``which selection policy uses a limited cloud budget most effectively?'', and ``how much evidence survives masking and compression?'' These questions motivate Section~\ref{sec:evaluation}.
+
+\section{Proposed Framework}
+\label{sec:framework}
+\subsection{Architecture}
+Fig.~\ref{fig:framework} summarizes the proposed architecture. Public logs are processed locally at the edge into labeled sessions or windows. Lightweight detectors assign predictions and anomaly scores. Only selected suspicious windows are converted into evidence packages for triage. Original evidence remains local, while masked compact evidence is used for cloud-side semantic analysis.
+
+The architecture has three explicit boundaries. The first boundary is between raw log ingestion and structured local features. At this point, the system normalizes raw messages into templates and constructs window-level representations, but it does not expose raw evidence outside the local processing environment. The second boundary is between detection and triage. A supervised or unsupervised edge model produces a score and a prediction, and a selection policy decides which windows are worth additional semantic attention. The third boundary is the privacy boundary: only after evidence selection are sensitive fields replaced by stable placeholders and prompt text generated. Fig.~\ref{fig:framework} highlights these boundaries so that the evaluation can attribute each measurement to the correct stage.
+
+This boundary-oriented view is consistent with recent smart-contract-inspired IIoT access-control work, which treats policy enforcement as a first-class concern for resource-constrained industrial devices \cite{li2025hyperiiot}. In contrast, the present framework does not propose a new access-control protocol; it uses local detection and masking to control which evidence is exposed to a semantic triage interface.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_framework.pdf}
+    \caption{Privacy-aware edge-cloud semantic triage framework. Full benchmark detection metrics are produced by the edge-side stage. The semantic triage stage receives only selected, masked, compact evidence across a privacy boundary.}
+    \label{fig:framework}
+\end{figure*}
+
+\subsection{Edge-Side Detection}
+HDFS is modeled as block sessions aligned to \artifact{anomaly\_label.csv}. BGL is modeled as fixed 300-second windows; the first raw log column provides labels, with ``-'' denoting normal and any other value denoting anomaly. Each processed window is represented with three feature families: event counts, template TF--IDF, and event-ID n-grams. The supervised baselines are Logistic Regression, Random Forest, and Linear SVM. Isolation Forest is included as a lightweight unsupervised baseline and is trained on normal training windows whenever possible.
+
+The edge stage is intentionally conservative. Linear and tree-based baselines are fast to train, require no specialized accelerator, and are easy to deploy as first-pass filters on resource-constrained edge nodes. Their simplicity also makes failure analysis clearer: when BGL chronological recall collapses, the cause can be related to temporal distribution shift, unseen templates, and sparse-feature behavior rather than hidden inside a large model. This choice does not imply that richer automation or data-synthesis approaches are unnecessary \cite{huo2023autolog,zhang2024automlLogAnomaly}; rather, it establishes a transparent baseline for deciding when more expensive models or cloud-side analysis are justified.
+
+The split strategy follows the expected deployment direction. Random splits are retained because they are common in benchmark reports and provide a useful upper-bound comparison when temporal leakage is possible. Chronological splits are treated as the stricter validation mode because the model must generalize from earlier logs to later logs. For HDFS, chronological validation remains almost perfect because block-level sessions are stable in the processed benchmark. For BGL, chronological validation becomes the main stress test and motivates the deeper RQ analyses below.
+
+\subsection{Privacy-Aware Semantic Triage}
+Fig.~\ref{fig:pipeline} details the triage path. Suspicious windows are selected from saved detector outputs as true positives, false positives, false negatives, and high-score uncertain cases. For each selected window, the pipeline records top templates, log levels, components, model prediction, anomaly score, and evidence lines.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_experimental_pipeline.pdf}
+    \caption{Reproducible experimental and triage workflow. Stage 1 uses full public HDFS/BGL data. Stage 2 packages selected windows, applies masking, compresses prompts, and performs deterministic schema validation in mock mode.}
+    \label{fig:pipeline}
+\end{figure*}
+
+Before any prompt is built, sensitive or variable fields are masked, including timestamps, IP addresses, IP/port combinations, ports, HDFS block IDs, BGL node IDs, paths, hex-like addresses, and numeric identifiers. Compact prompt mode prioritizes high-signal log levels and rare templates while preserving stable evidence-line IDs. This evidence-minimization step is aligned with recent privacy-preserving prompt-engineering and LLM security surveys, which identify prompt content exposure and downstream model behavior as security and privacy concerns \cite{edemacu2025privacyPrompt,das2025securityPrivacyLLM}. The required triage schema contains anomaly type, root-cause hypothesis, security relevance, recommended response, confidence, cited evidence-line IDs, and uncertainty notes. The current evaluation validates that this packaging process is reproducible; it does not evaluate real LLM semantic quality.
+
+Information-centric IIoT access control has also been studied through zero-knowledge-proof-inspired designs \cite{li2025dpsiiot}. The masking layer in this paper is narrower: it does not claim cryptographic access control, but it enforces a practical evidence-minimization boundary before selected log windows are sent to downstream semantic triage.
+
+This triage design is useful only if it preserves enough evidence for later human or LLM interpretation. Masking alone can remove identifiers that help connect related lines, while compression alone can discard contextual lines that distinguish benign maintenance noise from a fault. The package therefore stores stable evidence-line IDs and structured metadata such as templates, levels, components, predictions, and scores. In a future real LLM study, those IDs would allow an operator to audit whether a generated diagnosis cites the actual evidence. In this manuscript, they support the narrower claim that the evidence packages can be created, masked, compressed, and schema-checked without presenting mock semantic diagnoses as real LLM performance.
+
+\section{Experimental Evaluation}
+\label{sec:evaluation}
+\subsection{Evaluation Setup and Research Questions}
+The evaluation uses the full public HDFS and BGL LogHub/Zenodo data. HDFS is modeled as block sessions aligned to \artifact{anomaly\_label.csv}; BGL is modeled as 300-second windows using the first raw-log column as the label, where ``-'' denotes normal and any other value denotes anomaly. All Stage 1 detection rows are generated from saved full-data CSV/JSON artifacts and are tagged \resulttype{full\_public\_benchmark\_result}. Smoke-test results from HDFS\_2k or BGL\_2k are not used, and ToN-IoT is not included because only a README is present rather than real processed Train/Test files.
+
+The experimental design has two levels. The first level establishes detector anchors on full HDFS/BGL benchmarks with random and chronological splits. The second level explains the BGL chronological failure and tests whether the proposed edge-cloud triage design responds to that failure mode. This distinction is important because a strong HDFS score alone would make the architecture appear simpler than it is. HDFS validates that lightweight edge detectors can work well when sessions and templates are stable. BGL shows what happens when time, parser behavior, and new templates make later windows different from earlier training data.
+
+\input{tables/table_dataset_summary.tex}
+
+Table~\ref{tab:dataset-summary} shows the processed scale and parser outputs. HDFS contains 575,061 sessions with a 2.93\% anomaly rate and 54 templates. BGL contains 14,500 windows with a 7.26\% anomaly rate, 36,874 templates, and 34,470 malformed or unparsed raw lines. The benchmark anchor in Table~\ref{tab:experiment-matrix-key} fixes the edge detectors used by the deeper RQs: BGL random-split triage uses the strongest random detector, while BGL chronological analysis uses the strongest chronological detector.
+
+\input{tables/table_experiment_matrix_key.tex}
+
+The central questions are: RQ1, why does BGL fail under chronological validation; RQ2, which anomalies are difficult; RQ3, how template novelty affects detection; RQ4, whether edge-filtered triage is more efficient than naive full-cloud triage; and RQ5, how privacy masking interacts with prompt compression and evidence coverage. Table~\ref{tab:rq-map} summarizes how each RQ connects a measured artifact to the edge-cloud framework. Table~\ref{tab:rq-implications} summarizes the main mechanism-level implications. The triage RQs remain deterministic mock/package analyses. No real LLM diagnostic quality, real latency, real cost, or operator-benefit result is available.
+
+\begin{table*}[t]
+    \centering
+    \caption{Research-question map for the strengthened experimental evaluation.}
+    \label{tab:rq-map}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.13}
+    \begin{tabularx}{\textwidth}{p{0.08\textwidth}p{0.22\textwidth}p{0.30\textwidth}X}
+        \toprule
+        RQ & Motivation & Existing experiment design & Key finding and framework implication \\
+        \midrule
+        RQ1 & Explain the BGL chronological drop rather than reporting only aggregate F1. & Split the BGL chronological test suffix into six equal time segments; measure anomaly ratio, template novelty, unseen-template occurrence, and F1 per segment. & Segment-level F1 falls to 0.595 and 0.529 in the most novel middle segments. Edge triage must treat time-local drift as an operating condition, not as a rare outlier. \\
+        RQ2 & Identify whether errors are broad or concentrated in difficult candidate windows. & Stratify chronological BGL test windows into easy, medium, and hard groups by model confidence; compare TP/FP/FN/TN and dominant error templates. & Easy windows are solved, while hard windows have F1 = 0.336 and 71 FN. A triage budget should reserve capacity for low-confidence and error-prone windows, not only the highest anomaly scores. \\
+        RQ3 & Separate template novelty from general class imbalance and temporal ordering. & Mark each chronological BGL test window as seen-only or containing unseen training-prefix templates; compare F1, recall, FP, and FN. & Unseen-template windows have recall = 0.447 and 119 FN, compared with recall = 0.886 and 4 FN for seen-only windows. Novelty-aware selection is needed when parser outputs drift. \\
+        RQ4 & Test whether edge filtering reduces cloud exposure relative to sending all windows. & Compare full-cloud triage against top-score, uncertainty-only, FP/FN-balanced, and mixed policies at budgets 10, 20, 38, 50, and 100. & Budget 38 top-score sends only $6.445\times10^{-5}$ of all windows and selects 35 candidate anomalies. Edge selection makes cost and privacy exposure explicit. \\
+        RQ5 & Quantify whether masking and prompt compression preserve evidence while reducing leakage. & Compare no/basic/full masking and full/compact/high-signal/rare-template/error-first prompt variants on selected evidence packages. & Full masking has residual leakage 0.0; compact prompting reduces 4506.34 to 1261.03 tokens; high-signal-only reaches 1076.37 tokens and mock evidence coverage 0.7008. \\
+        \bottomrule
+    \end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+    \centering
+    \caption{Mechanism-level interpretation of the RQ results.}
+    \label{tab:rq-implications}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.13}
+    \begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.27\textwidth}p{0.25\textwidth}X}
+        \toprule
+        Mechanism & Quantitative evidence & Interpretation & Edge-cloud response \\
+        \midrule
+        Temporal drift & BGL chronological F1 is 0.6563 overall; segment F1 reaches its low points in high-novelty middle segments. & Later operational periods contain patterns that the earlier training prefix does not represent well. & Monitor time-local performance and route drift-heavy windows to triage instead of relying only on global scores. \\
+        Template novelty & Unseen-template windows have 119 FN and recall = 0.447; seen-only windows have 4 FN and recall = 0.886. & Sparse template features underweight new anomaly evidence when no training association exists. & Add novelty indicators to the edge package and prioritize rare or unseen templates in candidate selection. \\
+        Hard-window concentration & Hard and medium strata contain 123 total FN and all FP, while easy windows have no FP or FN. & The useful triage set is concentrated near the model boundary and in ambiguous operational contexts. & Reserve budget for uncertainty and known error cases to support audit and model improvement. \\
+        Full-cloud baseline & Full-cloud triage sends 589,561 windows and has call ratio 1.0. & Exhaustive cloud triage is complete but privacy-heavy and inefficient for mostly normal windows. & Use edge filtering to trade complete coverage for controlled exposure, while reporting the selected coverage explicitly. \\
+        Privacy/compression trade-off & Full masking gives residual leakage 0.0; compact mode gives 1261.03 average tokens; high-signal-only gives 1076.37 tokens. & Masking and compression are beneficial but can change the evidence seen downstream. & Preserve evidence-line IDs and report evidence coverage before claiming any semantic diagnostic value. \\
+        \bottomrule
+    \end{tabularx}
+\end{table*}
+
+\subsection{RQ1 Temporal Robustness}
+RQ1 asks why BGL drops from random-split F1 = 0.9496 to best chronological F1 = 0.6563. The motivation is practical: an edge detector deployed in an IIoT environment is usually trained on earlier operational history and then applied to later windows. If the later period contains new fault modes, changed logging behavior, or parser-normalization changes, a random split can mask the failure by distributing similar windows across train and test. The BGL chronological split therefore acts as a deployment-oriented stress test.
+
+The experiment divides the BGL chronological test suffix into six equal time segments and evaluates the strongest chronological detector, template TF--IDF with Logistic Regression, in each segment. For each segment we report anomaly ratio, the fraction of windows containing templates unseen in the training prefix, unseen-template occurrence ratio, and segment-level precision, recall, F1, FP, and FN. This design does not introduce a new detector; it reuses the saved chronological predictions and asks where the aggregate F1 loss occurs.
+
+\input{tables/table_rq1_temporal_drift.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_bgl_temporal_drift.pdf}
+    \caption{RQ1 BGL temporal drift across chronological test segments.}
+    \label{fig:rq1-temporal-drift}
+\end{figure}
+
+Table~\ref{tab:rq1-temporal-drift} shows that failure is not uniform over time. Segment 1 has F1 = 0.857 and segment 2 has F1 = 0.800, even though both segments contain unseen-template occurrences. The degradation becomes more severe in the middle of the chronological suffix: segment 4 has template novelty in 88.69\% of windows, the highest anomaly ratio at 13.52\%, recall = 0.449, and 54 false negatives. Segment 5 remains highly novel at 85.52\% of windows and has the lowest F1, 0.529, with recall = 0.360.
+
+Fig.~\ref{fig:rq1-temporal-drift} makes the temporal pattern visible: novelty and recall loss rise together in the middle segments rather than varying randomly across the suffix. The interpretation is that BGL chronological failure is driven by a time-local change in observed templates and anomaly density. It is therefore misleading to describe BGL as simply ``hard'' or ``imbalanced.'' The model is partly reliable in early and late parts of the test suffix, but brittle when a later operational period introduces many templates that were not present in the training prefix.
+
+For the proposed framework, RQ1 implies that the edge detector should not be treated as a static pass/fail gate. Time-segment statistics such as novelty rate, anomaly density, and local recall estimates are useful operating signals. When a segment has high novelty and declining confidence, the triage layer should increase sampling from that period even if the global detector score remains acceptable. This is the first reason to include a semantic triage layer: it provides a controlled path for inspecting drift-heavy windows without moving the entire log stream to the cloud.
+
+\subsection{RQ2 Error-Case Complexity}
+RQ2 asks which anomalies are difficult after chronological drift is observed. The motivation is that aggregate recall does not say whether errors are uniformly distributed or concentrated in a small set of ambiguous windows. For operators, this distinction matters. Uniform error would suggest that the edge model is broadly unreliable; concentrated error suggests that a targeted triage policy can focus on the windows where semantic inspection has the greatest value.
+
+The experiment stratifies BGL chronological test windows into easy, medium, and hard groups by model confidence. Hard windows are closest to the decision boundary, medium windows are less certain than easy windows but not as borderline as hard windows, and easy windows have confident model decisions. Table~\ref{tab:rq2-error-difficulty} reports TP, FP, FN, and TN counts by stratum, and Fig.~\ref{fig:rq2-error-distribution} visualizes the same distribution. The design intentionally keeps false positives and false negatives in the same table because both are important to triage: FP windows waste operator attention, while FN windows represent missed faults.
+
+\input{tables/table_rq2_error_difficulty.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_error_case_distribution.pdf}
+    \caption{RQ2 distribution of TP, FP, FN, and TN windows by confidence stratum.}
+    \label{fig:rq2-error-distribution}
+\end{figure}
+
+The easy stratum has no FP or FN errors and reaches F1 = 1.000, but it mostly contains confidently normal windows and confident true positives. The hard stratum contains 71 false negatives and reaches only F1 = 0.336, while the medium stratum contains all 10 false positives and 52 false negatives. Fig.~\ref{fig:rq2-error-distribution} shows the same result graphically: the error mass is concentrated in hard and medium windows rather than spread through the easy stratum.
+
+This finding explains why hard windows matter. A detector can appear operationally useful because it handles a large number of easy normal windows, but the windows that require human interpretation are exactly the ones near the model boundary. In BGL, hard windows include many missed anomalies rather than merely low-confidence normal cases. If an edge-cloud design sends only the highest anomaly scores, it may obtain a compact candidate set but miss important borderline failures. Conversely, if it sends every uncertain window, it may under-sample high-confidence true anomalies. The triage policy must therefore reflect the operational objective.
+
+Table~\ref{tab:rq2-error-patterns} reports the most frequent templates, components, and log levels inside FP and FN windows. False negatives are dominated by socket-prefix failures, integer-alignment exception templates, KERNEL/APP components, and FATAL/INFO levels. False positives include I/O timeout and corrected DDR-error templates. These cases are operationally plausible but hard for a template-count classifier because similar low-level signals can appear in both anomalous and benign contexts.
+
+\input{tables/table_rq2_error_patterns.tex}
+
+The interpretation is that error cases are not arbitrary noise. FN windows include severe-looking patterns such as socket message-prefix failures and integer-alignment exceptions, while FP windows include I/O timeout and corrected memory-error messages. These patterns can be semantically meaningful even when the sparse classifier assigns the wrong label. For the proposed framework, RQ2 motivates mixed triage policies that include true-positive candidates, false-positive audit cases, false-negative failure cases, and uncertain windows when labels are available in evaluation. In deployment, the analogous policy would combine high anomaly scores, high novelty, and low confidence to avoid building a triage stream that contains only obvious alerts.
+
+\subsection{RQ3 Template Novelty and Parser Instability}
+RQ3 tests whether template novelty explains BGL chronological degradation beyond the general fact that the split is time ordered. The motivation comes from the feature representation. Template TF--IDF and event-count features depend on the parser assigning stable event IDs. When a later window contains templates that never appeared in the training prefix, the classifier has no learned association between those templates and prior anomaly labels. This is especially risky when the new templates carry the actual fault evidence.
+
+A chronological test window is marked as novel if it contains at least one event template ID not observed in the training prefix. Table~\ref{tab:rq3-template-novelty} compares seen-only and unseen-template windows; Fig.~\ref{fig:rq3-template-novelty} visualizes the F1/recall and FP/FN contrast. This design directly connects parser behavior to detection outcomes. It also avoids changing Stage 1 benchmark metrics: the analysis is a stratification of existing chronological predictions.
+
+\input{tables/table_rq3_template_novelty.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_template_novelty_effect.pdf}
+    \caption{RQ3 detection quality and error counts for seen-only versus unseen-template BGL windows.}
+    \label{fig:rq3-template-novelty}
+\end{figure}
+
+The difference is large. Seen-only BGL windows reach F1 = 0.838 and recall = 0.886 with only four false negatives. Windows containing unseen templates drop to F1 = 0.613 and recall = 0.447, with 119 false negatives. Fig.~\ref{fig:rq3-template-novelty} shows that the recall loss, not an explosion of false positives, is the dominant novelty effect. Precision remains high on unseen-template windows, but many anomalous windows are not retrieved.
+
+Template novelty causes false negatives for three related reasons. First, sparse feature models learn weights for observed template dimensions; a newly appearing template has no reliable training signal. Second, parser fragmentation can split one semantic event family into several rare syntactic templates, weakening the count signal that would otherwise accumulate across related messages. Third, anomalous evidence may be distributed across multiple lines and levels, so the absence of a single known high-risk template can make the window look less suspicious than it is. These mechanisms align with the high FN counts in RQ2 and with the temporal segment pattern in RQ1.
+
+The framework implication is twofold. On the edge side, template novelty should be measured and exposed as a first-class feature of the evidence package. On the cloud-triage side, rare or unseen templates should be preserved during compression rather than discarded as low-frequency noise. Parser v2 reduces the BGL template count in the saved sensitivity artifacts, but it does not remove novelty-driven risk, so parser design remains a validity threat. The manuscript therefore treats parser instability as a limitation and an evaluation target, not as a solved preprocessing problem.
+
+\subsection{RQ4 Edge-Cloud Triage Budget}
+RQ4 asks whether edge-filtered triage is better than naive full-cloud triage. The motivation is not only cost. In privacy-aware IIoT settings, sending every normal and anomalous window to a cloud model increases exposure, creates more masking work, and makes operator review less focused. A full-cloud baseline is still useful because it defines the upper bound of candidate coverage: every window is available downstream. The question is how much exposure can be avoided when a local detector and policy select a much smaller evidence set.
+
+The experiment compares full-cloud triage against top-score, uncertainty-only, FP/FN-balanced, and mixed TP/FP/FN/uncertain selection. Full-cloud sends all 589,561 HDFS/BGL windows and therefore has call ratio 1.0. Edge policies select from full random-split test predictions at budgets 10, 20, 38, 50, and 100. Table~\ref{tab:rq4-triage-policy} shows representative budgets 38 and 100, and the full CSV contains all budgets. The selected-window counts, call ratios, token estimates, privacy replacements, evidence coverage, and candidate anomaly coverage are package-level measurements, not real LLM cost or latency.
+
+\input{tables/table_rq4_triage_policy_budget.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_triage_budget_policy.pdf}
+    \caption{RQ4 edge-cloud call ratio and candidate anomaly coverage across triage policies.}
+    \label{fig:rq4-triage-budget}
+\end{figure}
+
+The budget trade-off is explicit. At budget 38, top-score selection sends only $6.445\times10^{-5}$ of all windows and captures 35 candidate anomalies, while the mixed policy sends the same number of calls but intentionally reserves capacity for TP, FP, FN, and uncertain windows. At budget 100, top-score captures 97 candidate anomalies, whereas uncertainty-only captures 29 and mixed captures 50. FP/FN-balanced selection is useful for audit coverage but exhausts available FP/FN cases at 46 selected windows in this candidate pool. Fig.~\ref{fig:rq4-triage-budget} shows the resulting call-ratio and candidate-coverage separation across policies.
+
+Edge-filtered triage is better than naive full-cloud triage for the proposed use case because it makes the privacy and budget decision explicit. Full-cloud triage maximizes coverage, but it does so by sending every window, including the overwhelming majority of normal HDFS/BGL windows. It also produces a very large prompt-token estimate and a correspondingly large number of privacy replacements. Edge-filtered triage gives up complete coverage but exposes a much smaller, policy-defined subset. The correct policy depends on the goal: top-score selection is appropriate when the goal is compact incident triage; uncertainty-only is useful when the goal is decision-boundary inspection; mixed selection is better when the goal is benchmark analysis and error understanding.
+
+The framework implication is that triage should be configurable rather than hard-coded. In a live incident, an operator may want high-confidence anomalous windows first. During model maintenance, the operator may want novelty-heavy and uncertain windows. During audit, known FP/FN cases in a labeled benchmark are valuable because they reveal how the edge filter fails. RQ4 therefore supports the edge-cloud architecture as a budgeted routing system, not merely a detector with a prompt attached.
+
+\subsection{RQ5 Privacy/Prompt Trade-Off}
+RQ5 evaluates masking and prompt compression as engineering constraints on triage evidence. The motivation is that privacy and compression can conflict with diagnosis. Removing identifiers reduces leakage but can also remove correlations between lines. Compressing a prompt reduces token budget but can remove context that explains whether a severe-looking line is an isolated symptom or part of a fault sequence. Because no real LLM results are available, this RQ is limited to package-level evidence retention, leakage, token estimates, and schema success in mock mode.
+
+Table~\ref{tab:rq5-privacy-compression} combines two axes. The masking axis compares no masking, basic masking, and full masking on selected evidence packages. The prompt axis compares full evidence, compact, high-signal-only, rare-template-first, and error/warn/fatal-first prompts under full masking. Fig.~\ref{fig:rq5-privacy-compression} plots the leakage and prompt-token/evidence-coverage trade-off. The experiment uses the already selected evidence packages and does not call a real LLM.
+
+\input{tables/table_rq5_privacy_compression.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_privacy_compression_tradeoff.pdf}
+    \caption{RQ5 privacy masking and prompt-compression trade-off in mock/package mode.}
+    \label{fig:rq5-privacy-compression}
+\end{figure}
+
+Full masking reduces residual leakage to 0.0 on the selected evidence packages. Basic masking improves over no masking but still leaves a residual leakage rate of 0.3733, which is not acceptable for the privacy-aware setting targeted here. Compact prompts reduce the average prompt from 4506.34 to 1261.03 estimated tokens, using the dedicated compression artifact's 67.14\% reduction figure. The high-signal-only prompt is smaller still, 1076.37 estimated tokens, and has the highest mock evidence coverage, 0.7008.
+
+The trade-off is not one-dimensional. Full evidence prompts preserve more raw context but are large and include more material that must be masked. Compact prompts reduce token cost while maintaining structured evidence IDs and a higher estimated evidence-coverage score than full-evidence prompting in the saved artifact. High-signal-only prompting further reduces tokens and prioritizes salient lines, but it could omit contextual lines that a real diagnostic model would need. The schema-success value in mock mode only shows that the output format can be produced deterministically; it does not show that an LLM would generate a correct root-cause explanation.
+
+For the framework, RQ5 implies that privacy handling should precede cloud prompting and that compression should remain auditable. Evidence-line IDs, masking summaries, and coverage estimates must travel with the prompt so that later semantic outputs can be checked against the retained evidence. The result supports a conservative operating point: full masking plus compact or high-signal prompt construction is feasible, but real LLM quality must be evaluated before claiming diagnostic benefit.
+
+\subsection{Threats to Validity and Open-Release Notes}
+The first threat is temporal validity. RQ1 and RQ3 show that BGL chronological performance is shaped by drift and unseen templates, so random-split BGL scores should not be treated as deployment evidence. The chronological split is a stronger approximation of deployment than a random split, but it is still a benchmark protocol rather than a live operational trial. Segment-level analysis reduces this threat by showing where the failure occurs, but it does not prove that the same temporal pattern will occur in every IIoT site.
+
+The second threat is parser validity. Regex parsing is deterministic and reproducible, but BGL parser fragmentation, malformed-line counts, and mixed v1/v2 sensitivity remain open limitations. A different parser could reduce template fragmentation, merge semantically equivalent messages, or shift which windows are considered novel. The paper therefore does not claim that the BGL chronological score is an intrinsic limit of lightweight models. It claims that, under the released deterministic parser artifacts, chronological BGL performance is strongly affected by template novelty and parser instability.
+
+The third threat is label and window validity. HDFS labels are attached to block sessions, whereas BGL labels are derived from the first raw-log column and aggregated into 300-second windows. These tasks are related but not identical. HDFS rewards block-session consistency, while BGL tests time-window behavior under changing operational logs. Directly comparing the absolute F1 values across datasets should therefore be done with caution. The stronger comparison is within each dataset across split protocols, feature families, and error strata.
+
+The fourth threat is triage validity. RQ4 and RQ5 use deterministic mock outputs and package estimates only. Token counts are estimates, privacy replacements are computed from masking rules, evidence coverage is a package-level metric, and schema success is deterministic mock validation. Real LLM diagnostic quality, real latency, real monetary cost, and operator benefit are unavailable and are not claimed. Any future claim about semantic root-cause quality would require a real LLM pilot with a blinded evaluation protocol and human or ground-truth diagnostic criteria.
+
+The fifth threat is dataset scope. The manuscript reports full public HDFS/BGL results only. ToN-IoT and other IIoT datasets require separate verified processed files before inclusion, and direct HDFS/BGL transfer is not meaningful with independently generated event IDs and zero exact template overlap. For open release, code, configuration files, processing scripts, result tables, generated figures, manuscript sources, and citation notes can be released, while raw third-party datasets should be obtained from official sources and not re-hosted unless redistribution rights are confirmed. Result-type tags should be preserved so that \resulttype{full\_public\_benchmark\_result}, \resulttype{mock\_debug\_not\_paper\_result}, and future \resulttype{real\_llm\_pilot\_result} artifacts cannot be accidentally mixed.
+
+The experiment code, configuration files, generated paper tables and figures, saved full/RQ result artifacts, and dataset-download instructions are released at \url{https://github.com/DunLi-Tsinghua/llm-iiot-log-anomaly-triage}. The repository does not re-host the raw LogHub/Zenodo HDFS or BGL datasets; instead, it documents the official download links, expected local file paths, and reproduction commands. Empty or placeholder real-LLM outputs are excluded from the release, and deterministic mock artifacts remain labeled as engineering dry-run outputs rather than real LLM performance.
+
+\section{Conclusion}
+\label{sec:conclusion}
+This paper presents a privacy-aware edge-cloud framework for IIoT log anomaly detection and downstream semantic triage. Full public HDFS/BGL experiments show that lightweight edge-side models can be highly effective on HDFS, including chronological validation, but BGL remains challenging because chronological F1 drops substantially and parser diagnostics reveal template instability. The triage pipeline demonstrates masked evidence packaging, compact prompt construction, and large estimated call/token savings for selected suspicious windows. These Stage 2D results support engineering feasibility only. Real LLM diagnostic performance is not reported and should be evaluated separately before making semantic-quality or operator-benefit claims.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,16 @@
+% Source: results/tables/scalability_runtime.csv
+\begin{table*}[t]
+\centering
+\caption{Runtime and scalability diagnostics. Preprocessing wall time was not rerun; load, feature, training, and inference timings use existing processed artifacts. Dimensions are event-count/template-TF--IDF/event-ngram.}
+\label{tab:scalability-runtime}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrlrrr}
+\toprule
+Dataset & Windows & File MB & Load s & Feature s & Dims & Train s & Infer s & RSS MB \\
+\midrule
+BGL & 14,500 & 247.4 & 1.92 & 6.84 & 27,839/27,839/240,191 & 163.5 & 11.2 & 443.0 \\
+HDFS & 575,061 & 670.4 & 4.15 & 23.01 & 54/54/1,582 & 892.3 & 58.1 & 349.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}

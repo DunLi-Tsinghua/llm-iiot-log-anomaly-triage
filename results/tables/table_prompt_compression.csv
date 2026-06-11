@@ -1,0 +1,10 @@
+dataset,selection_reason,num_windows,avg_prompt_tokens_before,avg_prompt_tokens_after,avg_token_reduction_pct,avg_original_evidence_lines,avg_compact_evidence_lines
+ALL,ALL,38,4506.3421052631575,1261.0263157894738,0.6713686993141826,21.57894736842105,7.421052631578948
+BGL,false_negative,5,4651.4,1250.8,0.7077684059279237,22.2,8.0
+BGL,false_positive,5,4698.4,1126.2,0.758639178585104,25.0,8.0
+BGL,high_score_uncertain,5,2866.6,1060.8,0.4210967680585149,11.2,4.4
+BGL,true_positive,5,3482.8,1220.2,0.5715995722033065,15.6,7.2
+HDFS,false_negative,3,5215.333333333333,1368.3333333333333,0.7375784645171514,25.0,8.0
+HDFS,false_positive,5,5211.2,1374.2,0.7361899825730603,25.0,8.0
+HDFS,high_score_uncertain,5,5043.0,1360.6,0.7299383476036512,25.0,8.0
+HDFS,true_positive,5,5165.6,1370.0,0.7346227811259374,25.0,8.0

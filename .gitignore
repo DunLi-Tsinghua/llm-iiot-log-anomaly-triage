@@ -1,0 +1,57 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Third-party raw datasets are documented but not re-hosted on GitHub.
+data/raw/**
+!data/raw/
+!data/raw/.gitkeep
+!data/raw/HDFS/
+!data/raw/HDFS/README.md
+!data/raw/BGL/
+!data/raw/BGL/README.md
+!data/raw/ToN_IoT/
+!data/raw/ToN_IoT/README.md
+
+# Re-generated processed data can be several GB.
+data/processed/**
+!data/processed/
+!data/processed/.gitkeep
+
+# Smoke-test and sample-only artifacts are not paper results.
+results/metrics/*2k*
+results/tables/*2k*
+results/tables/*sample*
+data/raw/**/*2k*
+data/processed/**/*2k*
+
+# Real LLM outputs are unavailable; avoid publishing empty/placeholders as results.
+results/triage/triage_outputs_real*.jsonl
+results/tables/triage_real_pilot_evaluation*.csv
+
+*.zip
+*.tar.gz
+*.log
+
+# LaTeX build products.
+paper/manuscript/*.aux
+paper/manuscript/*.blg
+paper/manuscript/*.fdb_latexmk
+paper/manuscript/*.fls
+paper/manuscript/*.log
+paper/manuscript/*.out
+paper/manuscript/*.synctex.gz
+
+# Internal planning notes not needed in the public artifact release.
+paper/manuscript/internal_todo_notes.md
+paper/manuscript/related_work_todo.md
+paper/manuscript/real_llm_pilot_plan.md
+paper/manuscript/submission_gap_checklist.md
+paper/manuscript/todo_real_llm_results.md

@@ -1,0 +1,3 @@
+diagnostic_type,train_dataset,test_dataset,hdfs_template_count,bgl_template_count,overlap_count,jaccard_overlap,direct_transfer_status,reason,overlap_examples
+exact_template_overlap,HDFS,BGL,54,37173,0,0.0,not_run_not_meaningful,Event IDs are generated independently per dataset and exact template overlap is too small for a meaningful aligned feature space.,
+exact_template_overlap,BGL,HDFS,54,37173,0,0.0,not_run_not_meaningful,Event IDs are generated independently per dataset and exact template overlap is too small for a meaningful aligned feature space.,

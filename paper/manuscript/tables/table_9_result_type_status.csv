@@ -1,0 +1,4 @@
+result_type,status,source,paper_use
+full_public_benchmark_result,available,HDFS/BGL full public benchmark tables and JSON metrics,baseline detection and split-validation metrics
+mock_debug_not_paper_result,available,Stage 2D deterministic mock triage over 38 selected windows,engineering sanity checks only; not evidence of LLM semantic quality
+real_llm_pilot_result,unavailable,No real LLM credentials/outputs available,must not be reported as completed

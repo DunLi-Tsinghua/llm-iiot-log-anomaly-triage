@@ -1,0 +1,2 @@
+result_type,adapter,real_llm_run,num_windows,avg_token_estimate_before_compression,avg_prompt_token_estimate_after_compression,avg_total_token_estimate_after_compression,json_parse_rate,evidence_coverage_rate,grounded_required_field_rate,hallucination_flag_rate,avg_latency_seconds_per_window,cost_usd
+mock_debug_not_paper_result,mock,False,38,4506.3421052631575,1261.0263157894738,1445.921052631579,1.0,0.4342105263157895,1.0,0.0,9.642102093876978e-06,

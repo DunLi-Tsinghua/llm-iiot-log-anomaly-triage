@@ -1,0 +1,17 @@
+% Source: results/tables/privacy_ablation.csv
+\begin{table}[t]
+\centering
+\caption{Privacy masking ablation on selected evidence packages.}
+\label{tab:privacy-ablation}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Masking & Lines & Sensitive before & After & Repl. & Repl./line & Tok./line & Leak \\
+\midrule
+No masking & 820 & 5,009 & 5,009 & 0 & 0.00 & 39.14 & 1.0000 \\
+Basic masking & 820 & 5,009 & 1,870 & 3,139 & 3.83 & 32.29 & 0.3733 \\
+Full masking & 820 & 5,009 & 0 & 5,009 & 6.11 & 35.62 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}

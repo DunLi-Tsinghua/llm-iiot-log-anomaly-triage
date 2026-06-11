@@ -1,0 +1,11 @@
+{
+  "anomaly_type": "short string category inferred only from provided evidence",
+  "root_cause_hypothesis": "brief hypothesis grounded in evidence",
+  "security_relevance": "none | low | medium | high with short rationale",
+  "recommended_response": "operator-facing next action",
+  "confidence": "number between 0 and 1",
+  "evidence_line_ids": [
+    "list of evidence_line_id values from the prompt only"
+  ],
+  "uncertainty_note": "what remains uncertain or why the evidence is insufficient"
+}

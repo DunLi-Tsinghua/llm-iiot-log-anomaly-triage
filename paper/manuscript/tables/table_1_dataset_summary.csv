@@ -1,0 +1,3 @@
+Dataset,Result tag,Window/session type,Raw log lines,Parsed log lines,Malformed/unparsed lines,Windows/sessions,Normal windows/sessions,Anomaly windows/sessions,Anomaly rate (%),Templates,Event IDs,Parser
+BGL,full_public_benchmark_result,time_300s,4747963,4713493,34470,14500,13448,1052,7.2552,36874,36874,regex
+HDFS,full_public_benchmark_result,block_session,11175629,11175629,0,575061,558223,16838,2.928,54,54,regex

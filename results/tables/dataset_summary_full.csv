@@ -1,0 +1,3 @@
+experiment_type,dataset,processed_file,num_windows,num_anomaly_windows,num_normal_windows,num_templates,num_event_ids
+full_public_benchmark_result,HDFS,C:\Users\lidun\Desktop\玛丽居里 -- 2026\llm-iiot-log-anomaly-triage\data\processed\HDFS\windows.csv,575061,16838,558223,54,54
+full_public_benchmark_result,BGL,C:\Users\lidun\Desktop\玛丽居里 -- 2026\llm-iiot-log-anomaly-triage\data\processed\BGL\windows.csv,14500,1052,13448,36874,36874
